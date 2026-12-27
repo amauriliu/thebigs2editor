@@ -1,0 +1,38 @@
+THE BIGS 2 EDITOR - VERSAO PORTATIL @VERSION@
+=====================================================
+
+O que e:
+Editor de dados do jogo The Bigs 2 (jogadores, times, uniformes, elencos, textos, audio,
+telas/videos, ferramentas de midia e Bink) para Windows 10/11 64 bits. Nao precisa instalar.
+
+Como usar:
+1. Extraia todo o conteudo do ZIP para uma pasta (ex.: C:\TheBigs2Editor).
+2. Execute "Iniciar Editor.cmd" ou "thebigs2editor.exe".
+   - Se o Windows SmartScreen avisar que o aplicativo nao e reconhecido, clique em
+     "Mais informacoes" e depois em "Executar assim mesmo".
+3. O editor NAO inclui os dados do The Bigs 2. Aponte para a pasta "game\data" da sua copia
+   legal do jogo:
+   - use a opcao de escolher a pasta de dados na interface do editor; ou
+   - defina a variavel de ambiente TB2_GAME_DATA=C:\...\The Bigs 2\game\data antes de abrir; ou
+   - coloque a pasta "game\data" ao lado do executavel (ou o executavel dentro da pasta do jogo).
+4. Ao salvar, o editor cria backups automaticamente. Ainda assim, mantenha uma copia dos seus dados.
+
+Programas de midia (tools_bin):
+- tools_bin\ffmpeg.exe e ffprobe.exe: previas de video .bik e diagnostico de midia.
+- tools_bin\vgmstream-cli.exe: previas/exportacao de audio.
+- tools_bin\bink\: BinkVideoEditor (RAD Video Tools 2026.12, manual MANUAL-BINK-INTRO.md,
+  README.md e bink-intro.ps1) para criar novos videos .bik (1280x720, 29,97 fps, Bink Audio
+  48 kHz estereo).
+- Os arquivos de tools_bin sao necessarios para as previas de audio/video; sem eles o editor
+  abre, mas essas previas ficam indisponiveis.
+
+Licencas:
+- O editor e o script bink-intro.ps1 sao codigo/documentacao do projeto.
+- Programas de terceiros em tools_bin tem licencas proprias; veja
+  tools_bin\THIRD_PARTY_NOTICES.md e tools_bin\licenses\.
+- O RAD Video Tools e proprietario/freeware da RAD Game Tools/Epic Games; uso e eventual
+  redistribuicao seguem os termos da RAD (https://www.radgametools.com/).
+
+Remover:
+- Apague esta pasta. Configuracoes locais do usuario podem ficar em %APPDATA%; apague-as
+  manualmente se desejar.

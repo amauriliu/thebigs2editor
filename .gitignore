@@ -17,6 +17,9 @@
 # FFmpeg GPL opcional para o BinkVideoEditor (baixado à parte; arquivos podem passar de 100 MiB)
 /tools_bin/bink/ffmpeg/
 
+# Pacote portatil gerado por build-portable.ps1
+/dist-portable/
+
 # Sistema / arquivos locais
 .DS_Store
 Thumbs.db

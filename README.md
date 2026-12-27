@@ -8,6 +8,66 @@ português, inglês, espanhol e japonês.
 O codec Go é validado contra um corpus dourado gerado por um oráculo Python (`golden/`),
 que **não é incluído neste repositório**; consulte “Corpus dourado” e `golden/README.md`.
 
+## Baixar e usar (versão portátil)
+
+Para **usar o editor** não é preciso instalar Go, Node ou Wails: baixe o pacote portátil pronto
+em **[Releases](https://github.com/amauriliu/thebigs2editor/releases/latest)**.
+
+1. Na página de Releases, baixe `TheBigs2Editor-v0.1.0-portable.zip` (ou o arquivo da versão
+   mais recente).
+2. Extraia o ZIP por completo (por exemplo em `C:\TheBigs2Editor`) e execute
+   `thebigs2editor.exe` ou `Iniciar Editor.cmd`.
+3. O pacote já inclui `tools_bin/` (FFmpeg/FFprobe LGPL, vgmstream e o BinkVideoEditor em
+   `tools_bin\bink`), então as prévias de vídeo/áudio e a criação de `.bik` funcionam sem
+   instalar nada além do editor.
+4. Aponte o editor para os dados do jogo (`game\data` do The Bigs 2) pela própria interface,
+   ou defina a variável de ambiente `TB2_GAME_DATA` com o caminho completo de `game\data`, ou
+   coloque o executável dentro/ao lado da pasta do jogo. Os dados do jogo **não** são
+   distribuídos no repositório nem no ZIP: use uma cópia legal do The Bigs 2.
+
+Requisitos: Windows 10/11 (x64) com WebView2 (já incluído no Windows atualizado) e uma cópia
+do The Bigs 2. O executável não é assinado digitalmente; se o Windows SmartScreen avisar, use
+"Mais informações → Executar assim mesmo" (ou compile você mesmo o código-fonte).
+
+Conteúdo do ZIP portátil:
+
+- `thebigs2editor.exe` - editor;
+- `Iniciar Editor.cmd` - atalho para abrir o editor;
+- `LEIA-ME.txt` - instruções resumidas;
+- `tools_bin/` - programas de mídia (FFmpeg/FFprobe LGPL e vgmstream), `bink/` (RAD Video Tools
+  2026.12, manual e `bink-intro.ps1`) e avisos/licenças;
+- `README.md` - esta documentação.
+
+## Editar o código e gerar uma nova versão portátil
+
+Quem quiser **modificar o editor** (código Go/React) precisa do ambiente de desenvolvimento:
+Git, Go 1.26+, Node.js 20+, Wails CLI v3.1.0
+(`go install github.com/wailsapp/wails/v3/cmd/wails3@v3.1.0`) e Windows 10/11 com WebView2.
+
+```powershell
+git clone https://github.com/amauriliu/thebigs2editor.git
+cd thebigs2editor
+
+cd frontend
+npm ci
+npx tsc --noEmit
+npm run build
+cd ..
+
+go vet ./internal/...
+go test ./internal/... -skip 'TestBackgroundCatalogMatchesGoldenDiscovery'
+
+wails3 build -nocolour                 # gera bin\thebigs2editor.exe
+powershell -ExecutionPolicy Bypass -File .\build-portable.ps1 -Version 0.1.0
+# gera dist-portable\TheBigs2Editor-v0.1.0-portable.zip
+```
+
+Edite em uma branch (`git switch -c minha-alteracao`), faça commit/push e abra um Pull Request
+(ou envie direto se tiver permissão no repositório). O script `build-portable.ps1` refaz o
+build Wails, monta a pasta portátil (executável + `tools_bin/` + `LEIA-ME.txt` + atalho) e
+compacta o ZIP em `dist-portable/`. Os detalhes de cada parte do editor, dos testes e do
+BinkVideoEditor estão nas seções abaixo.
+
 ## Estado atual (fases 1 e 2 concluídas, origens individuais, pacotes `.tb2pack`, prévias com zoom, tabelas ordenáveis, idiomas pt-BR/en/es/ja e páginas Configurações/Sobre/Ajuda/Ferramentas)
 
 ### Codec Go (`internal/codec`)
