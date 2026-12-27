@@ -1,0 +1,23 @@
+# Artefatos de build
+/bin/
+/.task/
+*.syso
+*.exe~
+*.log
+
+# Dependências e build do frontend
+/frontend/node_modules/
+/frontend/dist/*
+!/frontend/dist/.gitkeep
+
+# Corpus dourado: dados extraídos do jogo não são versionados
+/golden/*
+!/golden/README.md
+
+# FFmpeg GPL opcional para o BinkVideoEditor (baixado à parte; arquivos podem passar de 100 MiB)
+/tools_bin/bink/ffmpeg/
+
+# Sistema / arquivos locais
+.DS_Store
+Thumbs.db
+*.local

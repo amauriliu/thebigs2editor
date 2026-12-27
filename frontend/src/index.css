@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink-950: #070b14;
+  --color-ink-900: #0b1120;
+  --color-ink-850: #101827;
+  --color-ink-800: #162033;
+  --color-ink-700: #1f2b42;
+  --color-ink-600: #2c3b57;
+  --color-accent-400: #f5b942;
+  --color-accent-500: #e8a020;
+  --color-diamond-400: #5eead4;
+  --color-diamond-500: #2dd4bf;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(1200px 800px at 15% -10%, #16223a 0%, #0b1120 45%, #070b14 100%);
+  color: #e5e7eb;
+  font-family: "Segoe UI", Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  user-select: none;
+}
+
+input,
+select,
+textarea,
+button {
+  font-family: inherit;
+}
+
+input,
+select,
+textarea {
+  user-select: text;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #263450;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a4d73;
+  background-clip: padding-box;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.checkerboard {
+  background-color: #1c2434;
+  background-image:
+    linear-gradient(45deg, #2b364b 25%, transparent 25%),
+    linear-gradient(-45deg, #2b364b 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #2b364b 75%),
+    linear-gradient(-45deg, transparent 75%, #2b364b 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}

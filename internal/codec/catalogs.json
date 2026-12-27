@@ -1,0 +1,1606 @@
+{
+ "boosts": [
+  [
+   1,
+   "Sem Power Up."
+  ],
+  [
+   2,
+   "+3 Luva para 1B,2B,3B,SS"
+  ],
+  [
+   3,
+   "+3 Luva para Jardineiros"
+  ],
+  [
+   4,
+   "P e C nao podem ser feridos"
+  ],
+  [
+   5,
+   "+2 Luva para 1B,2B,3B,SS"
+  ],
+  [
+   6,
+   "+2 Luva para Jardineiros"
+  ],
+  [
+   7,
+   "+2 Luva para C"
+  ],
+  [
+   8,
+   "+1 Luva para 1B,2B,3B,SS"
+  ],
+  [
+   9,
+   "+1 Luva para Jardineiros"
+  ],
+  [
+   10,
+   "+2 Luva para P"
+  ],
+  [
+   11,
+   "Turbo gratis ao rebater"
+  ],
+  [
+   12,
+   "2 Turbos gratis ao rebater"
+  ],
+  [
+   13,
+   "Mais Turbo ao arremessar"
+  ],
+  [
+   14,
+   "+2 para atributos quando atras"
+  ],
+  [
+   15,
+   "+2 para atributos na ultima entrada"
+  ],
+  [
+   16,
+   "+1 Contato para o rebatedor anterior"
+  ],
+  [
+   17,
+   "Wheelhouses encolhem mais devagar"
+  ],
+  [
+   18,
+   "+1 Braco para 1B e 3B"
+  ],
+  [
+   19,
+   "+1 Luva para 3B"
+  ],
+  [
+   20,
+   "+1 Forca para o rebatedor anterior"
+  ],
+  [
+   21,
+   "+1 para atributos na ultima entrada"
+  ],
+  [
+   22,
+   "+1 Luva para C"
+  ],
+  [
+   23,
+   "+1 Braco para 3B"
+  ],
+  [
+   24,
+   "+1 Luva para SS"
+  ],
+  [
+   25,
+   "+1 Forca para o time"
+  ],
+  [
+   26,
+   "+1 Velocidade para Jardineiros"
+  ],
+  [
+   27,
+   "+2 Velocidade para Jardineiros"
+  ],
+  [
+   28,
+   "+1 para atributos de Arremesso"
+  ],
+  [
+   29,
+   "+1 para atributos quando atras"
+  ],
+  [
+   30,
+   "+1 Velocidade para Infilders"
+  ],
+  [
+   31,
+   "+1 Velocidade para 1B,2B,3B,SS"
+  ],
+  [
+   32,
+   "+1 Luva para o time"
+  ],
+  [
+   33,
+   "Nao pode ser ferido"
+  ],
+  [
+   34,
+   "Turbo gratis antes do 1º arremesso"
+  ],
+  [
+   35,
+   "Turbo completo antes do 1º arremesso"
+  ],
+  [
+   36,
+   "Todos os HRs sao No-Doubters"
+  ],
+  [
+   37,
+   "25K ao entrar como pinch hitter"
+  ],
+  [
+   38,
+   "25K ao entrar como reliever"
+  ],
+  [
+   39,
+   "Wheelhouse Grande para o time"
+  ],
+  [
+   40,
+   "Big Slam para o time dele"
+  ],
+  [
+   41,
+   "Encolhe o Wheelhouse rapido"
+  ],
+  [
+   42,
+   "+3 Braco para Jardineiros"
+  ],
+  [
+   43,
+   "+3 Braco para 1B,2B,3B,SS"
+  ],
+  [
+   44,
+   "+3 Braco para C"
+  ],
+  [
+   45,
+   "+2 Braco para Jardineiros"
+  ],
+  [
+   46,
+   "+2 Braco para 1B,2B,3B,SS"
+  ],
+  [
+   47,
+   "+2 Braco para C"
+  ],
+  [
+   48,
+   "+1 Braco para Jardineiros"
+  ],
+  [
+   49,
+   "+1 Braco para 1B,2B,3B,SS"
+  ],
+  [
+   50,
+   "+1 Braco para C"
+  ],
+  [
+   51,
+   "Nao pode perder Fastball"
+  ],
+  [
+   52,
+   "Nao pode perder Curveball"
+  ],
+  [
+   53,
+   "Nao pode perder Changeup"
+  ],
+  [
+   54,
+   "Nao pode perder Slider"
+  ],
+  [
+   55,
+   "Nao pode perder Sinker"
+  ],
+  [
+   56,
+   "Nao pode perder Knuckleball"
+  ],
+  [
+   57,
+   "Nao pode perder 2 Seam"
+  ],
+  [
+   58,
+   "Nao pode perder Cutter"
+  ],
+  [
+   59,
+   "Nao pode perder Splitter"
+  ],
+  [
+   60,
+   "Nao pode perder Gyro"
+  ],
+  [
+   61,
+   "+3 para atributos quando atras"
+  ],
+  [
+   62,
+   "Nao pode perder Screwball"
+  ],
+  [
+   63,
+   "+5 Luva para 1B,2B,3B,SS"
+  ],
+  [
+   64,
+   "+5 Luva para OF"
+  ],
+  [
+   65,
+   "+5 Braco para 1B,2B,3B,SS"
+  ],
+  [
+   66,
+   "+5 Velocidade para o time"
+  ],
+  [
+   67,
+   "+3 Contato para o time"
+  ],
+  [
+   68,
+   "+3 Forca para o time"
+  ],
+  [
+   69,
+   "100K ao entrar como reliever"
+  ],
+  [
+   70,
+   "100K ao rebater"
+  ],
+  [
+   71,
+   "100K na ultima entrada"
+  ],
+  [
+   72,
+   "+6 Luva para o time"
+  ],
+  [
+   73,
+   "+6 Rebate para o time"
+  ],
+  [
+   74,
+   "+1 Tudo para o time"
+  ],
+  [
+   75,
+   "+1 Contato para o time"
+  ],
+  [
+   76,
+   "+1 Velocidade para o time"
+  ],
+  [
+   77,
+   "+1 Braco para o time"
+  ],
+  [
+   78,
+   "+1 Tudo para o time"
+  ],
+  [
+   79,
+   "+1 Braco para 3B e SS"
+  ]
+ ],
+ "boost_names": {
+  "1": "Sem Power Up.",
+  "2": "+3 Luva para 1B,2B,3B,SS",
+  "3": "+3 Luva para Jardineiros",
+  "4": "P e C nao podem ser feridos",
+  "5": "+2 Luva para 1B,2B,3B,SS",
+  "6": "+2 Luva para Jardineiros",
+  "7": "+2 Luva para C",
+  "8": "+1 Luva para 1B,2B,3B,SS",
+  "9": "+1 Luva para Jardineiros",
+  "10": "+2 Luva para P",
+  "11": "Turbo gratis ao rebater",
+  "12": "2 Turbos gratis ao rebater",
+  "13": "Mais Turbo ao arremessar",
+  "14": "+2 para atributos quando atras",
+  "15": "+2 para atributos na ultima entrada",
+  "16": "+1 Contato para o rebatedor anterior",
+  "17": "Wheelhouses encolhem mais devagar",
+  "18": "+1 Braco para 1B e 3B",
+  "19": "+1 Luva para 3B",
+  "20": "+1 Forca para o rebatedor anterior",
+  "21": "+1 para atributos na ultima entrada",
+  "22": "+1 Luva para C",
+  "23": "+1 Braco para 3B",
+  "24": "+1 Luva para SS",
+  "25": "+1 Forca para o time",
+  "26": "+1 Velocidade para Jardineiros",
+  "27": "+2 Velocidade para Jardineiros",
+  "28": "+1 para atributos de Arremesso",
+  "29": "+1 para atributos quando atras",
+  "30": "+1 Velocidade para Infilders",
+  "31": "+1 Velocidade para 1B,2B,3B,SS",
+  "32": "+1 Luva para o time",
+  "33": "Nao pode ser ferido",
+  "34": "Turbo gratis antes do 1º arremesso",
+  "35": "Turbo completo antes do 1º arremesso",
+  "36": "Todos os HRs sao No-Doubters",
+  "37": "25K ao entrar como pinch hitter",
+  "38": "25K ao entrar como reliever",
+  "39": "Wheelhouse Grande para o time",
+  "40": "Big Slam para o time dele",
+  "41": "Encolhe o Wheelhouse rapido",
+  "42": "+3 Braco para Jardineiros",
+  "43": "+3 Braco para 1B,2B,3B,SS",
+  "44": "+3 Braco para C",
+  "45": "+2 Braco para Jardineiros",
+  "46": "+2 Braco para 1B,2B,3B,SS",
+  "47": "+2 Braco para C",
+  "48": "+1 Braco para Jardineiros",
+  "49": "+1 Braco para 1B,2B,3B,SS",
+  "50": "+1 Braco para C",
+  "51": "Nao pode perder Fastball",
+  "52": "Nao pode perder Curveball",
+  "53": "Nao pode perder Changeup",
+  "54": "Nao pode perder Slider",
+  "55": "Nao pode perder Sinker",
+  "56": "Nao pode perder Knuckleball",
+  "57": "Nao pode perder 2 Seam",
+  "58": "Nao pode perder Cutter",
+  "59": "Nao pode perder Splitter",
+  "60": "Nao pode perder Gyro",
+  "61": "+3 para atributos quando atras",
+  "62": "Nao pode perder Screwball",
+  "63": "+5 Luva para 1B,2B,3B,SS",
+  "64": "+5 Luva para OF",
+  "65": "+5 Braco para 1B,2B,3B,SS",
+  "66": "+5 Velocidade para o time",
+  "67": "+3 Contato para o time",
+  "68": "+3 Forca para o time",
+  "69": "100K ao entrar como reliever",
+  "70": "100K ao rebater",
+  "71": "100K na ultima entrada",
+  "72": "+6 Luva para o time",
+  "73": "+6 Rebate para o time",
+  "74": "+1 Tudo para o time",
+  "75": "+1 Contato para o time",
+  "76": "+1 Velocidade para o time",
+  "77": "+1 Braco para o time",
+  "78": "+1 Tudo para o time",
+  "79": "+1 Braco para 3B e SS"
+ },
+ "boost_options": [
+  [
+   0,
+   "Nenhum (sem power-up)"
+  ],
+  [
+   1,
+   "#1 — Sem Power Up."
+  ],
+  [
+   2,
+   "#2 — +3 Luva para 1B,2B,3B,SS"
+  ],
+  [
+   3,
+   "#3 — +3 Luva para Jardineiros"
+  ],
+  [
+   4,
+   "#4 — P e C nao podem ser feridos"
+  ],
+  [
+   5,
+   "#5 — +2 Luva para 1B,2B,3B,SS"
+  ],
+  [
+   6,
+   "#6 — +2 Luva para Jardineiros"
+  ],
+  [
+   7,
+   "#7 — +2 Luva para C"
+  ],
+  [
+   8,
+   "#8 — +1 Luva para 1B,2B,3B,SS"
+  ],
+  [
+   9,
+   "#9 — +1 Luva para Jardineiros"
+  ],
+  [
+   10,
+   "#10 — +2 Luva para P"
+  ],
+  [
+   11,
+   "#11 — Turbo gratis ao rebater"
+  ],
+  [
+   12,
+   "#12 — 2 Turbos gratis ao rebater"
+  ],
+  [
+   13,
+   "#13 — Mais Turbo ao arremessar"
+  ],
+  [
+   14,
+   "#14 — +2 para atributos quando atras"
+  ],
+  [
+   15,
+   "#15 — +2 para atributos na ultima entrada"
+  ],
+  [
+   16,
+   "#16 — +1 Contato para o rebatedor anterior"
+  ],
+  [
+   17,
+   "#17 — Wheelhouses encolhem mais devagar"
+  ],
+  [
+   18,
+   "#18 — +1 Braco para 1B e 3B"
+  ],
+  [
+   19,
+   "#19 — +1 Luva para 3B"
+  ],
+  [
+   20,
+   "#20 — +1 Forca para o rebatedor anterior"
+  ],
+  [
+   21,
+   "#21 — +1 para atributos na ultima entrada"
+  ],
+  [
+   22,
+   "#22 — +1 Luva para C"
+  ],
+  [
+   23,
+   "#23 — +1 Braco para 3B"
+  ],
+  [
+   24,
+   "#24 — +1 Luva para SS"
+  ],
+  [
+   25,
+   "#25 — +1 Forca para o time"
+  ],
+  [
+   26,
+   "#26 — +1 Velocidade para Jardineiros"
+  ],
+  [
+   27,
+   "#27 — +2 Velocidade para Jardineiros"
+  ],
+  [
+   28,
+   "#28 — +1 para atributos de Arremesso"
+  ],
+  [
+   29,
+   "#29 — +1 para atributos quando atras"
+  ],
+  [
+   30,
+   "#30 — +1 Velocidade para Infilders"
+  ],
+  [
+   31,
+   "#31 — +1 Velocidade para 1B,2B,3B,SS"
+  ],
+  [
+   32,
+   "#32 — +1 Luva para o time"
+  ],
+  [
+   33,
+   "#33 — Nao pode ser ferido"
+  ],
+  [
+   34,
+   "#34 — Turbo gratis antes do 1º arremesso"
+  ],
+  [
+   35,
+   "#35 — Turbo completo antes do 1º arremesso"
+  ],
+  [
+   36,
+   "#36 — Todos os HRs sao No-Doubters"
+  ],
+  [
+   37,
+   "#37 — 25K ao entrar como pinch hitter"
+  ],
+  [
+   38,
+   "#38 — 25K ao entrar como reliever"
+  ],
+  [
+   39,
+   "#39 — Wheelhouse Grande para o time"
+  ],
+  [
+   40,
+   "#40 — Big Slam para o time dele"
+  ],
+  [
+   41,
+   "#41 — Encolhe o Wheelhouse rapido"
+  ],
+  [
+   42,
+   "#42 — +3 Braco para Jardineiros"
+  ],
+  [
+   43,
+   "#43 — +3 Braco para 1B,2B,3B,SS"
+  ],
+  [
+   44,
+   "#44 — +3 Braco para C"
+  ],
+  [
+   45,
+   "#45 — +2 Braco para Jardineiros"
+  ],
+  [
+   46,
+   "#46 — +2 Braco para 1B,2B,3B,SS"
+  ],
+  [
+   47,
+   "#47 — +2 Braco para C"
+  ],
+  [
+   48,
+   "#48 — +1 Braco para Jardineiros"
+  ],
+  [
+   49,
+   "#49 — +1 Braco para 1B,2B,3B,SS"
+  ],
+  [
+   50,
+   "#50 — +1 Braco para C"
+  ],
+  [
+   51,
+   "#51 — Nao pode perder Fastball"
+  ],
+  [
+   52,
+   "#52 — Nao pode perder Curveball"
+  ],
+  [
+   53,
+   "#53 — Nao pode perder Changeup"
+  ],
+  [
+   54,
+   "#54 — Nao pode perder Slider"
+  ],
+  [
+   55,
+   "#55 — Nao pode perder Sinker"
+  ],
+  [
+   56,
+   "#56 — Nao pode perder Knuckleball"
+  ],
+  [
+   57,
+   "#57 — Nao pode perder 2 Seam"
+  ],
+  [
+   58,
+   "#58 — Nao pode perder Cutter"
+  ],
+  [
+   59,
+   "#59 — Nao pode perder Splitter"
+  ],
+  [
+   60,
+   "#60 — Nao pode perder Gyro"
+  ],
+  [
+   61,
+   "#61 — +3 para atributos quando atras"
+  ],
+  [
+   62,
+   "#62 — Nao pode perder Screwball"
+  ],
+  [
+   63,
+   "#63 — +5 Luva para 1B,2B,3B,SS"
+  ],
+  [
+   64,
+   "#64 — +5 Luva para OF"
+  ],
+  [
+   65,
+   "#65 — +5 Braco para 1B,2B,3B,SS"
+  ],
+  [
+   66,
+   "#66 — +5 Velocidade para o time"
+  ],
+  [
+   67,
+   "#67 — +3 Contato para o time"
+  ],
+  [
+   68,
+   "#68 — +3 Forca para o time"
+  ],
+  [
+   69,
+   "#69 — 100K ao entrar como reliever"
+  ],
+  [
+   70,
+   "#70 — 100K ao rebater"
+  ],
+  [
+   71,
+   "#71 — 100K na ultima entrada"
+  ],
+  [
+   72,
+   "#72 — +6 Luva para o time"
+  ],
+  [
+   73,
+   "#73 — +6 Rebate para o time"
+  ],
+  [
+   74,
+   "#74 — +1 Tudo para o time"
+  ],
+  [
+   75,
+   "#75 — +1 Contato para o time"
+  ],
+  [
+   76,
+   "#76 — +1 Velocidade para o time"
+  ],
+  [
+   77,
+   "#77 — +1 Braco para o time"
+  ],
+  [
+   78,
+   "#78 — +1 Tudo para o time"
+  ],
+  [
+   79,
+   "#79 — +1 Braco para 3B e SS"
+  ]
+ ],
+ "pitch_types": [
+  [
+   0,
+   "Nenhum"
+  ],
+  [
+   1,
+   "Fastball"
+  ],
+  [
+   2,
+   "Curveball"
+  ],
+  [
+   3,
+   "Changeup"
+  ],
+  [
+   4,
+   "Slider"
+  ],
+  [
+   5,
+   "Sinker"
+  ],
+  [
+   6,
+   "Knuckleball"
+  ],
+  [
+   7,
+   "2 Seam"
+  ],
+  [
+   8,
+   "Cutter"
+  ],
+  [
+   9,
+   "Splitter"
+  ],
+  [
+   10,
+   "Gyro"
+  ],
+  [
+   11,
+   "Fuego"
+  ],
+  [
+   12,
+   "Screwball"
+  ]
+ ],
+ "pitch_names": {
+  "0": "Nenhum",
+  "1": "Fastball",
+  "2": "Curveball",
+  "3": "Changeup",
+  "4": "Slider",
+  "5": "Sinker",
+  "6": "Knuckleball",
+  "7": "2 Seam",
+  "8": "Cutter",
+  "9": "Splitter",
+  "10": "Gyro",
+  "11": "Fuego",
+  "12": "Screwball"
+ },
+ "appearance_catalogs": {
+  "face": {
+   "0": "Rosto 0",
+   "1": "Rosto 1",
+   "2": "Rosto 2",
+   "3": "Rosto 3",
+   "4": "Rosto 4",
+   "5": "Rosto 5",
+   "6": "Rosto 6",
+   "7": "Rosto 7",
+   "8": "Rosto 8",
+   "9": "Rosto 9",
+   "10": "Rosto 10",
+   "11": "Rosto 11",
+   "12": "Rosto 12",
+   "13": "Rosto 13",
+   "14": "Rosto 14",
+   "15": "Rosto 15",
+   "16": "Rosto 16",
+   "17": "Rosto 17"
+  },
+  "skin_tone": {
+   "0": "Pele 0",
+   "1": "Pele 1",
+   "2": "Pele 2",
+   "3": "Pele 3",
+   "4": "Pele 4",
+   "5": "Pele 5",
+   "6": "Pele 6",
+   "7": "Pele 7",
+   "8": "Pele 8",
+   "9": "Pele 9",
+   "10": "Pele 10",
+   "11": "Pele 11",
+   "12": "Pele 12",
+   "13": "Pele 13",
+   "14": "Pele 14",
+   "15": "Pele 15"
+  },
+  "eye_color": {
+   "0": "Castanho",
+   "1": "Avelã",
+   "2": "Castanho escuro",
+   "3": "Preto",
+   "4": "Azul"
+  },
+  "hair_style": {
+   "0": "Máquina",
+   "1": "Desleixado 1",
+   "2": "Falcão",
+   "3": "Grosso 1",
+   "4": "Grosso 2",
+   "5": "Aparado 1",
+   "6": "Aparado 2",
+   "7": "Aparado 3"
+  },
+  "hair_color": {
+   "0": "Preto",
+   "1": "Castanho",
+   "2": "Loiro",
+   "3": "Vermelho",
+   "4": "Descolorido",
+   "5": "Vermelho tingido",
+   "6": "Azul tingido",
+   "7": "Verde tingido",
+   "8": "Amarelo tingido",
+   "9": "Laranja tingido"
+  },
+  "eyebrow_style": {
+   "0": "Sobrancelha 0",
+   "1": "Sobrancelha 1",
+   "2": "Sobrancelha 2",
+   "3": "Sobrancelha 3",
+   "4": "Sobrancelha 4",
+   "5": "Sobrancelha 5",
+   "6": "Sobrancelha 6",
+   "7": "Sobrancelha 7",
+   "8": "Sobrancelha 8",
+   "9": "Sobrancelha 9",
+   "10": "Sobrancelha 10",
+   "11": "Sobrancelha 11",
+   "12": "Sobrancelha 12"
+  },
+  "eyebrow_color": {
+   "0": "Preto",
+   "1": "Castanho",
+   "2": "Loiro",
+   "3": "Vermelho",
+   "4": "Descolorido",
+   "5": "Vermelho tingido",
+   "6": "Azul tingido",
+   "7": "Verde tingido",
+   "8": "Amarelo tingido",
+   "9": "Laranja tingido"
+  },
+  "facial_hair_1": {
+   "0": "Estilo 0",
+   "1": "Estilo 1",
+   "2": "Estilo 2",
+   "3": "Estilo 3",
+   "4": "Estilo 4",
+   "5": "Estilo 5",
+   "6": "Estilo 6",
+   "7": "Estilo 7",
+   "8": "Estilo 8",
+   "9": "Estilo 9",
+   "10": "Estilo 10",
+   "11": "Estilo 11",
+   "12": "Estilo 12",
+   "13": "Estilo 13",
+   "14": "Estilo 14",
+   "15": "Estilo 15",
+   "16": "Estilo 16",
+   "17": "Estilo 17",
+   "18": "Estilo 18",
+   "19": "Estilo 19",
+   "20": "Estilo 20",
+   "21": "Estilo 21",
+   "22": "Estilo 22",
+   "23": "Estilo 23",
+   "24": "Estilo 24",
+   "25": "Estilo 25",
+   "26": "Estilo 26",
+   "27": "Estilo 27",
+   "28": "Estilo 28",
+   "29": "Estilo 29",
+   "30": "Estilo 30",
+   "66": "Nenhuma (66)"
+  },
+  "facial_hair_color_1": {
+   "0": "Preto",
+   "1": "Castanho",
+   "2": "Loiro",
+   "3": "Vermelho",
+   "4": "Descolorido",
+   "5": "Vermelho tingido",
+   "6": "Azul tingido",
+   "7": "Verde tingido",
+   "8": "Amarelo tingido",
+   "9": "Laranja tingido",
+   "66": "Nenhuma (66)"
+  },
+  "facial_hair_2": {
+   "0": "Estilo 0",
+   "1": "Estilo 1",
+   "2": "Estilo 2",
+   "3": "Estilo 3",
+   "4": "Estilo 4",
+   "5": "Estilo 5",
+   "6": "Estilo 6",
+   "7": "Estilo 7",
+   "8": "Estilo 8",
+   "9": "Estilo 9",
+   "10": "Estilo 10",
+   "11": "Estilo 11",
+   "12": "Estilo 12",
+   "13": "Estilo 13",
+   "14": "Estilo 14",
+   "15": "Estilo 15",
+   "16": "Estilo 16",
+   "17": "Estilo 17",
+   "18": "Estilo 18",
+   "19": "Estilo 19",
+   "20": "Estilo 20",
+   "21": "Estilo 21",
+   "22": "Estilo 22",
+   "23": "Estilo 23",
+   "24": "Estilo 24",
+   "25": "Estilo 25",
+   "26": "Estilo 26",
+   "27": "Estilo 27",
+   "28": "Estilo 28",
+   "29": "Estilo 29",
+   "30": "Estilo 30",
+   "66": "Nenhuma (66)"
+  },
+  "facial_hair_color_2": {
+   "0": "Preto",
+   "1": "Castanho",
+   "2": "Loiro",
+   "3": "Vermelho",
+   "4": "Descolorido",
+   "5": "Vermelho tingido",
+   "6": "Azul tingido",
+   "7": "Verde tingido",
+   "8": "Amarelo tingido",
+   "9": "Laranja tingido",
+   "66": "Nenhuma (66)"
+  },
+  "facial_hair_3": {
+   "0": "Estilo 0",
+   "1": "Estilo 1",
+   "2": "Estilo 2",
+   "3": "Estilo 3",
+   "4": "Estilo 4",
+   "5": "Estilo 5",
+   "6": "Estilo 6",
+   "7": "Estilo 7",
+   "8": "Estilo 8",
+   "9": "Estilo 9",
+   "10": "Estilo 10",
+   "11": "Estilo 11",
+   "12": "Estilo 12",
+   "13": "Estilo 13",
+   "14": "Estilo 14",
+   "15": "Estilo 15",
+   "16": "Estilo 16",
+   "17": "Estilo 17",
+   "18": "Estilo 18",
+   "19": "Estilo 19",
+   "20": "Estilo 20",
+   "21": "Estilo 21",
+   "22": "Estilo 22",
+   "23": "Estilo 23",
+   "24": "Estilo 24",
+   "25": "Estilo 25",
+   "26": "Estilo 26",
+   "27": "Estilo 27",
+   "28": "Estilo 28",
+   "29": "Estilo 29",
+   "30": "Estilo 30",
+   "66": "Nenhuma (66)"
+  },
+  "facial_hair_color_3": {
+   "0": "Preto",
+   "1": "Castanho",
+   "2": "Loiro",
+   "3": "Vermelho",
+   "4": "Descolorido",
+   "5": "Vermelho tingido",
+   "6": "Azul tingido",
+   "7": "Verde tingido",
+   "8": "Amarelo tingido",
+   "9": "Laranja tingido",
+   "66": "Nenhuma (66)"
+  },
+  "facial_hair_4": {
+   "0": "Estilo 0",
+   "1": "Estilo 1",
+   "2": "Estilo 2",
+   "3": "Estilo 3",
+   "4": "Estilo 4",
+   "5": "Estilo 5",
+   "6": "Estilo 6",
+   "7": "Estilo 7",
+   "8": "Estilo 8",
+   "9": "Estilo 9",
+   "10": "Estilo 10",
+   "11": "Estilo 11",
+   "12": "Estilo 12",
+   "13": "Estilo 13",
+   "14": "Estilo 14",
+   "15": "Estilo 15",
+   "16": "Estilo 16",
+   "17": "Estilo 17",
+   "18": "Estilo 18",
+   "19": "Estilo 19",
+   "20": "Estilo 20",
+   "21": "Estilo 21",
+   "22": "Estilo 22",
+   "23": "Estilo 23",
+   "24": "Estilo 24",
+   "25": "Estilo 25",
+   "26": "Estilo 26",
+   "27": "Estilo 27",
+   "28": "Estilo 28",
+   "29": "Estilo 29",
+   "30": "Estilo 30",
+   "66": "Nenhuma (66)"
+  },
+  "facial_hair_color_4": {
+   "0": "Preto",
+   "1": "Castanho",
+   "2": "Loiro",
+   "3": "Vermelho",
+   "4": "Descolorido",
+   "5": "Vermelho tingido",
+   "6": "Azul tingido",
+   "7": "Verde tingido",
+   "8": "Amarelo tingido",
+   "9": "Laranja tingido",
+   "66": "Nenhuma (66)"
+  },
+  "body_type": {
+   "0": "Tipo 0",
+   "1": "Tipo 1",
+   "2": "Tipo 2",
+   "3": "Tipo 3",
+   "4": "Tipo 4",
+   "5": "Tipo 5",
+   "6": "Tipo 6",
+   "7": "Tipo 7"
+  },
+  "body_scale": {
+   "0": "Escala 0",
+   "1": "Escala 1",
+   "2": "Escala 2",
+   "3": "Escala 3",
+   "4": "Escala 4",
+   "5": "Escala 5",
+   "6": "Escala 6",
+   "7": "Escala 7"
+  },
+  "helmet_style": {
+   "0": "1 aba",
+   "1": "Ventilado",
+   "2": "Sem aba",
+   "3": "2 abas"
+  },
+  "left_wrist": {
+   "0": "Baixo simples",
+   "1": "Baixo numerado",
+   "2": "Alto simples",
+   "3": "Alto numerado",
+   "4": "Nenhum",
+   "30": "Nenhum (30, padrão do time)"
+  },
+  "left_wrist_color": {
+   "0": "Preto",
+   "1": "Azul",
+   "2": "Azul escuro",
+   "3": "Verde",
+   "4": "Vermelho",
+   "5": "Branco",
+   "6": "Amarelo",
+   "7": "Laranja",
+   "8": "Cor do time 1",
+   "9": "Cor do time 2",
+   "30": "Automático (30)"
+  },
+  "right_wrist": {
+   "0": "Baixo simples",
+   "1": "Baixo numerado",
+   "2": "Alto simples",
+   "3": "Alto numerado",
+   "4": "Nenhum",
+   "30": "Nenhum (30, padrão do time)"
+  },
+  "right_wrist_color": {
+   "0": "Preto",
+   "1": "Azul",
+   "2": "Azul escuro",
+   "3": "Verde",
+   "4": "Vermelho",
+   "5": "Branco",
+   "6": "Amarelo",
+   "7": "Laranja",
+   "8": "Cor do time 1",
+   "9": "Cor do time 2",
+   "30": "Automático (30)"
+  },
+  "sleeve_left": {
+   "0": "Curto",
+   "1": "Longo",
+   "2": "Nenhuma",
+   "30": "Nenhuma (30, padrão do time)"
+  },
+  "sleeve_right": {
+   "0": "Curto",
+   "1": "Longo",
+   "2": "Nenhuma",
+   "30": "Nenhuma (30, padrão do time)"
+  },
+  "sleeve_visibility": {
+   "0": "Sempre",
+   "1": "Nunca",
+   "2": "Somente de dia",
+   "3": "Somente à noite",
+   "30": "Automático (30)"
+  },
+  "elbow_pad": {
+   "0": "Modelo 0",
+   "1": "Modelo 1",
+   "2": "Modelo 2",
+   "3": "Modelo 3",
+   "4": "Modelo 4",
+   "5": "Modelo 5",
+   "6": "Modelo 6",
+   "7": "Modelo 7",
+   "8": "Modelo 8"
+  },
+  "elbow_pad_color": {
+   "0": "Preto",
+   "1": "Azul",
+   "2": "Azul escuro",
+   "3": "Verde",
+   "4": "Vermelho",
+   "5": "Branco",
+   "6": "Amarelo",
+   "7": "Laranja",
+   "9": "Automático (9)"
+  },
+  "batting_glove": {
+   "0": "Modelo 0",
+   "1": "Modelo 1",
+   "2": "Modelo 2",
+   "3": "Modelo 3",
+   "4": "Modelo 4",
+   "5": "Modelo 5",
+   "6": "Modelo 6",
+   "7": "Modelo 7",
+   "8": "Modelo 8"
+  },
+  "batting_glove_color": {
+   "0": "Preto",
+   "1": "Azul",
+   "2": "Azul escuro",
+   "3": "Verde",
+   "4": "Vermelho",
+   "5": "Branco",
+   "6": "Amarelo",
+   "7": "Laranja",
+   "9": "Automático (9)"
+  },
+  "turtleneck": {
+   "0": "Sempre",
+   "1": "Nunca",
+   "2": "Somente de dia",
+   "3": "Somente à noite",
+   "51": "Não definido (51)"
+  },
+  "shin_guard": {
+   "0": "Sempre",
+   "1": "Nunca",
+   "2": "Somente de dia",
+   "3": "Somente à noite",
+   "51": "Não definido (51)"
+  },
+  "shoe_type": {
+   "0": "Modelo 0",
+   "1": "Modelo 1",
+   "2": "Modelo 2",
+   "3": "Modelo 3",
+   "4": "Modelo 4",
+   "5": "Modelo 5",
+   "6": "Modelo 6",
+   "7": "Modelo 7",
+   "8": "Modelo 8"
+  },
+  "shoe_color": {
+   "0": "Preto",
+   "1": "Azul",
+   "2": "Azul escuro",
+   "3": "Verde",
+   "4": "Vermelho",
+   "5": "Branco",
+   "6": "Amarelo",
+   "7": "Laranja",
+   "8": "Cor do time 1",
+   "9": "Cor do time 2"
+  },
+  "high_socks": {
+   "0": "Não definido",
+   "1": "Alto",
+   "2": "Baixo",
+   "3": "Coberto"
+  },
+  "bat_graphic": {
+   "0": "Gráfico 0",
+   "1": "Gráfico 1",
+   "2": "Gráfico 2",
+   "3": "Gráfico 3",
+   "4": "Gráfico 4",
+   "5": "Gráfico 5",
+   "6": "Gráfico 6",
+   "7": "Gráfico 7",
+   "8": "Gráfico 8",
+   "9": "Gráfico 9",
+   "10": "Gráfico 10",
+   "11": "Gráfico 11",
+   "12": "Gráfico 12",
+   "13": "Gráfico 13",
+   "14": "Gráfico 14",
+   "15": "Gráfico 15",
+   "16": "Gráfico 16",
+   "17": "Gráfico 17",
+   "18": "Gráfico 18",
+   "19": "Gráfico 19",
+   "20": "Gráfico 20",
+   "21": "Gráfico 21",
+   "22": "Gráfico 22",
+   "23": "Gráfico 23",
+   "24": "Gráfico 24",
+   "25": "Gráfico 25",
+   "26": "Gráfico 26",
+   "27": "Gráfico 27",
+   "28": "Gráfico 28",
+   "29": "Gráfico 29",
+   "30": "Gráfico 30",
+   "31": "Gráfico 31",
+   "32": "Gráfico 32",
+   "33": "Gráfico 33",
+   "34": "Gráfico 34",
+   "35": "Gráfico 35",
+   "36": "Gráfico 36",
+   "37": "Gráfico 37",
+   "38": "Gráfico 38",
+   "39": "Gráfico 39",
+   "40": "Gráfico 40",
+   "41": "Gráfico 41",
+   "42": "Gráfico 42",
+   "43": "Gráfico 43",
+   "44": "Gráfico 44",
+   "45": "Gráfico 45",
+   "46": "Gráfico 46",
+   "47": "Gráfico 47",
+   "48": "Gráfico 48",
+   "49": "Gráfico 49",
+   "50": "Gráfico 50",
+   "51": "Gráfico 51",
+   "52": "Gráfico 52",
+   "53": "Gráfico 53",
+   "54": "Gráfico 54",
+   "55": "Gráfico 55",
+   "56": "Gráfico 56",
+   "57": "Gráfico 57",
+   "58": "Gráfico 58",
+   "59": "Gráfico 59",
+   "60": "Gráfico 60",
+   "61": "Gráfico 61",
+   "62": "Gráfico 62",
+   "63": "Gráfico 63"
+  },
+  "fielding_glove": {
+   "0": "Modelo 0",
+   "1": "Modelo 1",
+   "2": "Modelo 2",
+   "3": "Modelo 3",
+   "4": "Modelo 4",
+   "5": "Modelo 5",
+   "6": "Modelo 6",
+   "7": "Modelo 7",
+   "8": "Modelo 8",
+   "9": "Modelo 9",
+   "10": "Modelo 10",
+   "11": "Modelo 11",
+   "12": "Modelo 12",
+   "13": "Modelo 13",
+   "14": "Modelo 14",
+   "15": "Modelo 15",
+   "16": "Modelo 16",
+   "17": "Modelo 17",
+   "18": "Modelo 18",
+   "19": "Modelo 19",
+   "20": "Modelo 20",
+   "21": "Modelo 21",
+   "22": "Modelo 22",
+   "23": "Modelo 23",
+   "24": "Modelo 24",
+   "25": "Modelo 25",
+   "26": "Modelo 26",
+   "27": "Modelo 27",
+   "28": "Modelo 28",
+   "29": "Modelo 29",
+   "30": "Modelo 30",
+   "31": "Modelo 31",
+   "32": "Modelo 32",
+   "33": "Modelo 33",
+   "34": "Modelo 34",
+   "35": "Modelo 35",
+   "36": "Modelo 36",
+   "37": "Modelo 37",
+   "38": "Modelo 38",
+   "39": "Modelo 39",
+   "40": "Modelo 40",
+   "41": "Modelo 41",
+   "42": "Modelo 42",
+   "43": "Modelo 43",
+   "44": "Modelo 44",
+   "45": "Modelo 45",
+   "46": "Modelo 46",
+   "47": "Modelo 47",
+   "48": "Modelo 48",
+   "49": "Modelo 49",
+   "50": "Modelo 50",
+   "51": "Modelo 51",
+   "52": "Modelo 52",
+   "53": "Modelo 53",
+   "54": "Modelo 54",
+   "55": "Modelo 55",
+   "56": "Modelo 56",
+   "57": "Modelo 57",
+   "58": "Modelo 58",
+   "59": "Modelo 59",
+   "60": "Modelo 60",
+   "61": "Modelo 61",
+   "62": "Modelo 62",
+   "63": "Modelo 63"
+  },
+  "pine_tar": {
+   "0": "Nenhum",
+   "1": "Leve",
+   "2": "Médio",
+   "3": "Pesado"
+  },
+  "eye_black": {
+   "0": "Desligado",
+   "1": "Estilo 1",
+   "2": "Estilo 2",
+   "3": "Estilo 3",
+   "4": "Estilo 4",
+   "5": "Estilo 5"
+  },
+  "shades_mode": {
+   "0": "Desligado",
+   "1": "Sempre",
+   "2": "Defesa",
+   "3": "Rebatida",
+   "9": "Nenhum (9)"
+  },
+  "shades_type": {
+   "0": "Meia armação",
+   "1": "Aviador",
+   "2": "Flip up",
+   "3": "Receita",
+   "4": "Armação completa",
+   "5": "Wayfarer"
+  },
+  "shades_color": {
+   "0": "Preto",
+   "1": "Azul",
+   "2": "Azul escuro",
+   "3": "Verde",
+   "4": "Vermelho",
+   "5": "Branco",
+   "6": "Amarelo",
+   "7": "Laranja",
+   "8": "Cor do time 1",
+   "9": "Cor do time 2"
+  },
+  "necklace": {
+   "0": "Modelo 0",
+   "1": "Modelo 1",
+   "2": "Modelo 2",
+   "3": "Modelo 3",
+   "4": "Modelo 4",
+   "5": "Modelo 5",
+   "6": "Modelo 6",
+   "7": "Modelo 7",
+   "8": "Modelo 8",
+   "9": "Nenhum (9)"
+  },
+  "necklace_color": {
+   "0": "Nenhum",
+   "1": "Pequeno",
+   "2": "Médio",
+   "3": "Grande",
+   "4": "MLB"
+  },
+  "tattoo_left": {
+   "0": "Tatuagem 0",
+   "1": "Tatuagem 1",
+   "2": "Tatuagem 2",
+   "3": "Tatuagem 3",
+   "4": "Tatuagem 4",
+   "5": "Tatuagem 5",
+   "6": "Tatuagem 6",
+   "7": "Tatuagem 7",
+   "8": "Tatuagem 8",
+   "9": "Tatuagem 9",
+   "10": "Tatuagem 10",
+   "11": "Tatuagem 11",
+   "12": "Tatuagem 12",
+   "13": "Tatuagem 13",
+   "14": "Tatuagem 14",
+   "15": "Tatuagem 15",
+   "16": "Tatuagem 16",
+   "17": "Tatuagem 17",
+   "18": "Tatuagem 18",
+   "19": "Tatuagem 19",
+   "20": "Tatuagem 20",
+   "21": "Tatuagem 21",
+   "22": "Tatuagem 22",
+   "23": "Tatuagem 23",
+   "24": "Tatuagem 24",
+   "25": "Tatuagem 25",
+   "26": "Tatuagem 26",
+   "27": "Tatuagem 27",
+   "28": "Tatuagem 28",
+   "29": "Tatuagem 29",
+   "30": "Tatuagem 30",
+   "31": "Tatuagem 31",
+   "32": "Tatuagem 32",
+   "33": "Tatuagem 33",
+   "34": "Tatuagem 34",
+   "35": "Tatuagem 35",
+   "36": "Tatuagem 36",
+   "37": "Tatuagem 37",
+   "38": "Tatuagem 38",
+   "39": "Tatuagem 39",
+   "40": "Tatuagem 40",
+   "41": "Tatuagem 41",
+   "42": "Tatuagem 42",
+   "43": "Tatuagem 43",
+   "44": "Tatuagem 44",
+   "45": "Tatuagem 45",
+   "46": "Tatuagem 46",
+   "47": "Tatuagem 47",
+   "48": "Tatuagem 48",
+   "49": "Tatuagem 49",
+   "50": "Tatuagem 50",
+   "51": "Tatuagem 51",
+   "52": "Tatuagem 52",
+   "53": "Tatuagem 53",
+   "54": "Tatuagem 54",
+   "55": "Tatuagem 55",
+   "56": "Tatuagem 56",
+   "57": "Tatuagem 57",
+   "58": "Tatuagem 58",
+   "59": "Tatuagem 59",
+   "60": "Tatuagem 60",
+   "61": "Tatuagem 61",
+   "62": "Tatuagem 62",
+   "63": "Tatuagem 63",
+   "64": "Tatuagem 64",
+   "65": "Tatuagem 65",
+   "66": "Nenhuma (66)"
+  },
+  "tattoo_right": {
+   "0": "Tatuagem 0",
+   "1": "Tatuagem 1",
+   "2": "Tatuagem 2",
+   "3": "Tatuagem 3",
+   "4": "Tatuagem 4",
+   "5": "Tatuagem 5",
+   "6": "Tatuagem 6",
+   "7": "Tatuagem 7",
+   "8": "Tatuagem 8",
+   "9": "Tatuagem 9",
+   "10": "Tatuagem 10",
+   "11": "Tatuagem 11",
+   "12": "Tatuagem 12",
+   "13": "Tatuagem 13",
+   "14": "Tatuagem 14",
+   "15": "Tatuagem 15",
+   "16": "Tatuagem 16",
+   "17": "Tatuagem 17",
+   "18": "Tatuagem 18",
+   "19": "Tatuagem 19",
+   "20": "Tatuagem 20",
+   "21": "Tatuagem 21",
+   "22": "Tatuagem 22",
+   "23": "Tatuagem 23",
+   "24": "Tatuagem 24",
+   "25": "Tatuagem 25",
+   "26": "Tatuagem 26",
+   "27": "Tatuagem 27",
+   "28": "Tatuagem 28",
+   "29": "Tatuagem 29",
+   "30": "Tatuagem 30",
+   "31": "Tatuagem 31",
+   "32": "Tatuagem 32",
+   "33": "Tatuagem 33",
+   "34": "Tatuagem 34",
+   "35": "Tatuagem 35",
+   "36": "Tatuagem 36",
+   "37": "Tatuagem 37",
+   "38": "Tatuagem 38",
+   "39": "Tatuagem 39",
+   "40": "Tatuagem 40",
+   "41": "Tatuagem 41",
+   "42": "Tatuagem 42",
+   "43": "Tatuagem 43",
+   "44": "Tatuagem 44",
+   "45": "Tatuagem 45",
+   "46": "Tatuagem 46",
+   "47": "Tatuagem 47",
+   "48": "Tatuagem 48",
+   "49": "Tatuagem 49",
+   "50": "Tatuagem 50",
+   "51": "Tatuagem 51",
+   "52": "Tatuagem 52",
+   "53": "Tatuagem 53",
+   "54": "Tatuagem 54",
+   "55": "Tatuagem 55",
+   "56": "Tatuagem 56",
+   "57": "Tatuagem 57",
+   "58": "Tatuagem 58",
+   "59": "Tatuagem 59",
+   "60": "Tatuagem 60",
+   "61": "Tatuagem 61",
+   "62": "Tatuagem 62",
+   "63": "Tatuagem 63",
+   "64": "Tatuagem 64",
+   "65": "Tatuagem 65",
+   "66": "Nenhuma (66)"
+  },
+  "hr_celebration": {
+   "0": "Nenhuma",
+   "1": "Celebração 1",
+   "2": "Celebração 2",
+   "3": "Celebração 3",
+   "8": "Nenhuma (8)"
+  },
+  "hrbb_celebration": {
+   "0": "Nenhuma",
+   "1": "Celebração 1",
+   "2": "Celebração 2",
+   "3": "Celebração 3",
+   "8": "Nenhuma (8)"
+  }
+ },
+ "numeric_only": [
+  "batter_walkup",
+  "ditty",
+  "reserved_209",
+  "reserved_210",
+  "reserved_211",
+  "reserved_212",
+  "reserved_213"
+ ],
+ "mirrored": {
+  "turtleneck": "shin_guard"
+ }
+}

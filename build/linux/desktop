@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Name=The Bigs 2 Editor
+Comment=Editor de arquivos do jogo The Bigs 2 (jogadores, times, uniformes, elencos, telas, textos e audio)
+# The Exec line includes %u to pass the URL to the application
+Exec=/usr/local/bin/thebigs2editor %u
+Terminal=false
+Type=Application
+Icon=thebigs2editor
+Categories=Utility;
+StartupWMClass=thebigs2editor
+
+ 

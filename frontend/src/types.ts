@@ -1,0 +1,16 @@
+export type Page =
+  | "home"
+  | "players"
+  | "teams"
+  | "rosters"
+  | "uniforms"
+  | "kits"
+  | "backgrounds"
+  | "heads"
+  | "texts"
+  | "audio"
+  | "catalogs"
+  | "tools"
+  | "settings"
+  | "about"
+  | "help";
