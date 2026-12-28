@@ -825,6 +825,7 @@ export interface Settings {
 export interface Status {
     "found": boolean;
     "dataDir": string;
+    "notice"?: string;
     "gameRunning": boolean;
     "gameCheckKnown": boolean;
     "players": number;

@@ -29,6 +29,8 @@ import {
   IconUsers,
 } from "./components/icons";
 import { HomePage } from "./pages/HomePage";
+import { WelcomePage, type WelcomeNote } from "./pages/WelcomePage";
+import { PageGuide, PAGE_GUIDES } from "./components/PageGuide";
 import { BackgroundsPage } from "./pages/BackgroundsPage";
 import { HeadsPage } from "./pages/HeadsPage";
 import { PlayersPage } from "./pages/PlayersPage";
@@ -47,21 +49,21 @@ import { HelpPage } from "./pages/HelpPage";
 type Toast = { id: number; kind: "ok" | "err"; text: string };
 
 const NAV: Array<{ page: Page; label: string; icon: React.ReactNode; subtitle: string }> = [
-  { page: "home", label: "Início", icon: <IconHome className="h-[18px] w-[18px]" />, subtitle: "Visão geral e arquivos monitorados" },
-  { page: "players", label: "Jogadores", icon: <IconUsers className="h-[18px] w-[18px]" />, subtitle: "705 registros de players.bcd — nome, habilidades, arremessos e aparência" },
-  { page: "teams", label: "Times", icon: <IconShield className="h-[18px] w-[18px]" />, subtitle: "45 registros de teams.bcd — cidade, nome, abreviações, liga e divisão" },
-  { page: "rosters", label: "Elencos", icon: <IconList className="h-[18px] w-[18px]" />, subtitle: "45 elencos de rosters.bcd — 30 MLB, extras/outras ligas e lendas, trocas e escalações" },
-  { page: "uniforms", label: "Uniformes", icon: <IconShirt className="h-[18px] w-[18px]" />, subtitle: "146 registros de uniforms.bcd — texturas, estilo, cores e padrões" },
-  { page: "kits", label: "Kits em campo", icon: <IconShirt className="h-[18px] w-[18px]" />, subtitle: "models/players/*.tex — camadas do uniforme em campo, limpeza de relevo e mipmaps com backup verificado" },
-  { page: "backgrounds", label: "Telas e vídeos", icon: <IconImage className="h-[18px] w-[18px]" />, subtitle: "9 grupos — 239 texturas BCT e 37 vídeos Bink (.bik) com prévia, troca e backup verificado" },
-  { page: "heads", label: "Heads e fotos", icon: <IconFace className="h-[18px] w-[18px]" />, subtitle: "Heads 3D (.big/.tex) e fotos 2D (photos.big) — prévias PNG, importação, instruções de troca e backup verificado" },
-  { page: "texts", label: "Textos do jogo", icon: <IconText className="h-[18px] w-[18px]" />, subtitle: "globstr.bcs, music.txt e ditty.txt — busca, edição, exportar/importar .txt e pacotes de idioma" },
-  { page: "audio", label: "Áudio", icon: <IconAudio className="h-[18px] w-[18px]" />, subtitle: "6 bancos .big (música, walk-ups e narração) — prévia/exportação WAV, importação .xma e mapeamento de eventos" },
-  { page: "catalogs", label: "Catálogos", icon: <IconBook className="h-[18px] w-[18px]" />, subtitle: "Posições, papéis, power-ups, arremessos e campos de aparência" },
-  { page: "tools", label: "Ferramentas", icon: <IconTool className="h-[18px] w-[18px]" />, subtitle: "Validar dados, abrir pastas e exportar/importar pacotes .tb2pack com backup verificado" },
-  { page: "settings", label: "Configurações", icon: <IconSettings className="h-[18px] w-[18px]" />, subtitle: "Página inicial, confirmações de descarte/importação e exibição do hash SHA-256" },
-  { page: "about", label: "Sobre", icon: <IconInfo className="h-[18px] w-[18px]" />, subtitle: "Sobre o editor Go + Wails, codec validado, recursos e limites conhecidos" },
-  { page: "help", label: "Ajuda", icon: <IconHelp className="h-[18px] w-[18px]" />, subtitle: "Guia rápido: origens individuais, filtros, prévias com zoom, arrastar e soltar e pacotes" },
+  { page: "home", label: "Início", icon: <IconHome className="h-[18px] w-[18px]" />, subtitle: "Visão geral, pasta do jogo e atalhos" },
+  { page: "players", label: "Jogadores", icon: <IconUsers className="h-[18px] w-[18px]" />, subtitle: "Nome, habilidades, arremessos e aparência" },
+  { page: "teams", label: "Times", icon: <IconShield className="h-[18px] w-[18px]" />, subtitle: "Cidade, nome, liga e divisão" },
+  { page: "rosters", label: "Elencos", icon: <IconList className="h-[18px] w-[18px]" />, subtitle: "Escalações, rotações e trocas" },
+  { page: "uniforms", label: "Uniformes", icon: <IconShirt className="h-[18px] w-[18px]" />, subtitle: "Estilo, cores e padrões" },
+  { page: "kits", label: "Kits em campo", icon: <IconShirt className="h-[18px] w-[18px]" />, subtitle: "Texturas das roupas durante a partida" },
+  { page: "backgrounds", label: "Telas e vídeos", icon: <IconImage className="h-[18px] w-[18px]" />, subtitle: "Imagens de fundo, logotipos e vídeos" },
+  { page: "heads", label: "Heads e fotos", icon: <IconFace className="h-[18px] w-[18px]" />, subtitle: "Rostos 3D e fotos dos jogadores" },
+  { page: "texts", label: "Textos do jogo", icon: <IconText className="h-[18px] w-[18px]" />, subtitle: "Textos de interface, músicas e frases" },
+  { page: "audio", label: "Áudio", icon: <IconAudio className="h-[18px] w-[18px]" />, subtitle: "Música, anúncios e narração" },
+  { page: "catalogs", label: "Catálogos", icon: <IconBook className="h-[18px] w-[18px]" />, subtitle: "Listas de apoio para entender os campos" },
+  { page: "tools", label: "Ferramentas", icon: <IconTool className="h-[18px] w-[18px]" />, subtitle: "Validar dados, abrir pastas e pacotes" },
+  { page: "settings", label: "Configurações", icon: <IconSettings className="h-[18px] w-[18px]" />, subtitle: "Pasta do jogo, idioma, página inicial e confirmações" },
+  { page: "about", label: "Sobre", icon: <IconInfo className="h-[18px] w-[18px]" />, subtitle: "Sobre o editor, recursos e limites" },
+  { page: "help", label: "Ajuda", icon: <IconHelp className="h-[18px] w-[18px]" />, subtitle: "Guia rápido de uso do editor" },
 ];
 
 const PAGE_IDS: Page[] = NAV.map((n) => n.page);
@@ -92,6 +94,8 @@ export default function App() {
   const [primaryTeams, setPrimaryTeams] = useState<Record<number, string>>({});
   const [loading, setLoading] = useState(true);
   const [fatal, setFatal] = useState<string | null>(null);
+  const [welcomeBusy, setWelcomeBusy] = useState(false);
+  const [welcomeNote, setWelcomeNote] = useState<WelcomeNote>(null);
   const [playersInitial, setPlayersInitial] = useState<number | null>(null);
   const [toast, setToast] = useState<Toast | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -163,14 +167,13 @@ export default function App() {
     try {
       const st = await EditorService.Status();
       setStatus(st);
+      if (st.notice) showToast("err", st.notice);
       if (!st.found) {
-        setFatal(
-          "Não encontrei game/data (database/players.bcd). Coloque o executável na pasta do jogo (ou em uma pasta filha), " +
-            "ou defina a variável de ambiente TB2_GAME_DATA apontando para o diretório game\\data.",
-        );
+        setFatal(null);
         return;
       }
       setFatal(null);
+      setWelcomeNote(null);
       const [ps, ts, us, rs, mt, pt] = await Promise.all([
         EditorService.Players(),
         EditorService.Teams(),
@@ -188,21 +191,48 @@ export default function App() {
       for (const item of (pt ?? []) as PlayerTeam[]) map[item.index] = item.team;
       setPrimaryTeams(map);
     } catch (err) {
+      setWelcomeNote(null);
       setFatal(errorText(err));
     } finally {
       if (!silent) setLoading(false);
     }
-  }, []);
+  }, [showToast]);
 
   useEffect(() => {
     void load();
   }, [load]);
 
+  // Na tela de abertura, o botão chama o seletor nativo de pasta. Se o usuário
+  // cancelar, nada muda e explicamos isso; se escolher uma pasta sem o jogo, o
+  // backend devolve uma mensagem em linguagem simples; se der certo, os dados
+  // são carregados e a tela inicial aparece.
+  const pickFromWelcome = useCallback(async () => {
+    if (welcomeBusy) return;
+    setWelcomeBusy(true);
+    setWelcomeNote(null);
+    try {
+      const chosen = await EditorService.PickDataDir();
+      if (!chosen) {
+        setWelcomeNote({
+          kind: "info",
+          text: "Tudo bem — nenhuma pasta foi escolhida e nada foi alterado. Quando quiser, clique em “Escolher a pasta do jogo…” de novo.",
+        });
+        return;
+      }
+      setWelcomeNote({ kind: "info", text: `Pasta encontrada: ${chosen}. Abrindo os dados do jogo…` });
+      await load();
+    } catch (err) {
+      setWelcomeNote({ kind: "err", text: `${errorText(err)} Nada foi alterado; você pode tentar de novo.` });
+    } finally {
+      setWelcomeBusy(false);
+    }
+  }, [load, welcomeBusy]);
+
   const handleSaved = useCallback(
     async (result: SaveResult, what: string) => {
       showToast(
         "ok",
-        `${what} gravado. SHA-256 ${shortHash(result.sha256)} · ${formatBytes(result.size)} · backup: ${result.backup.split(/[\\/]/).pop() ?? result.backup}`,
+        `Alteração gravada em ${what}. O original foi copiado para ${result.backup.split(/[\\/]/).pop() ?? result.backup} (${formatBytes(result.size)}, SHA-256 ${shortHash(result.sha256)}).`,
       );
       await load(true);
     },
@@ -223,31 +253,28 @@ export default function App() {
 
   if (loading) {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-4">
+      <div className="flex h-full flex-col items-center justify-center gap-4 px-6 text-center">
         <div className="h-10 w-10 animate-spin rounded-full border-2 border-ink-600 border-t-accent-500" />
-        <div className="text-sm font-medium text-slate-300">Carregando dados do jogo…</div>
-        <div className="text-xs text-slate-500">Validando arquivos .bcd com o codec Go</div>
+        <div className="text-sm font-medium text-slate-300">Abrindo o editor e procurando o The Bigs 2…</div>
+        <div className="text-xs text-slate-500">Só leitura nesta etapa: nada é alterado no seu computador.</div>
       </div>
     );
   }
 
-  if (fatal || !status || !meta) {
+  if (fatal || !status || !status.found || !meta) {
+    const errorMode = fatal !== null || (status !== null && status.found);
     return (
-      <div className="flex h-full items-center justify-center p-8">
-        <div className="max-w-xl rounded-2xl border border-rose-500/30 bg-ink-850/80 p-6 shadow-2xl">
-          <div className="text-lg font-bold text-rose-300">Não foi possível abrir o editor</div>
-          <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-slate-300">{fatal ?? "Erro desconhecido."}</p>
-          <div className="mt-4 flex justify-end">
-            <button
-              type="button"
-              onClick={() => void load()}
-              className="rounded-lg bg-accent-500 px-4 py-2 text-sm font-semibold text-ink-950 hover:bg-accent-400"
-            >
-              Tentar novamente
-            </button>
-          </div>
-        </div>
-      </div>
+      <WelcomePage
+        mode={errorMode ? "error" : "missing"}
+        detail={fatal}
+        busy={welcomeBusy}
+        note={welcomeNote}
+        onPick={() => void pickFromWelcome()}
+        onRetry={() => {
+          setWelcomeNote(null);
+          void load();
+        }}
+      />
     );
   }
 
@@ -315,14 +342,14 @@ export default function App() {
                   status.gameRunning ? "text-rose-300" : status.gameCheckKnown ? "text-emerald-300" : "text-amber-300",
                 )}
               >
-                {status.gameRunning ? "Jogo em execução" : status.gameCheckKnown ? "Jogo fechado" : "Guarda indeterminada"}
+                {status.gameRunning ? "Jogo em execução" : status.gameCheckKnown ? "Jogo fechado" : "Verificação pendente"}
               </div>
               <div className="mt-0.5 text-[10px] leading-snug text-slate-500">
                 {status.gameRunning
-                  ? "Gravações bloqueadas até fechar o thebigs2.exe."
+                  ? "Feche o The Bigs 2 para poder gravar. Nada foi alterado."
                   : status.gameCheckKnown
-                    ? "Gravações liberadas com backup verificado."
-                    : "tasklist indisponível — gravação será recusada."}
+                    ? "Gravação liberada: uma cópia do original é guardada antes de alterar."
+                    : "Não deu para confirmar se o jogo está fechado; gravação bloqueada por segurança."}
               </div>
             </div>
           </div>
@@ -360,11 +387,13 @@ export default function App() {
             type="button"
             onClick={() => void load(true)}
             className="rounded-lg border border-ink-600 bg-ink-800/70 px-3 py-1.5 text-xs font-semibold text-slate-300 transition hover:border-ink-600 hover:bg-ink-700/70"
-            title="Reler os arquivos do jogo"
+            title="Reler os arquivos do jogo e atualizar as listas. Nada é gravado nem alterado."
           >
             Recarregar
           </button>
         </header>
+
+        <PageGuide guide={PAGE_GUIDES[page]} />
 
         <div className="min-h-0 flex-1 overflow-hidden">
           {page === "home" ? (
@@ -424,6 +453,8 @@ export default function App() {
           ) : null}
           {page === "settings" ? (
             <SettingsPage
+              status={status}
+              onReload={() => load(true)}
               onToast={showToast}
               onChanged={updateSettings}
               language={settings.language}

@@ -402,8 +402,8 @@ export function PickBackgroundVideo(rel: string, entry: string): $CancellablePro
 }
 
 /**
- * PickDataDir abre o seletor nativo de pasta, valida que ela contém
- * database/players.bcd e passa a usar essa pasta do jogo.
+ * PickDataDir abre o seletor nativo de pasta, valida que ela contém os dados
+ * do jogo, passa a usá-la e lembra da escolha para as próximas aberturas.
  */
 export function PickDataDir(): $CancellablePromise<string> {
     return $Call.ByID(3972753287);
@@ -642,6 +642,15 @@ export function Teams(): $CancellablePromise<codec$0.Team[] | null> {
  */
 export function Uniforms(): $CancellablePromise<codec$0.Uniform[] | null> {
     return $Call.ByID(867972560);
+}
+
+/**
+ * UseDataDir valida uma pasta informada manualmente, passa a usá-la e guarda a
+ * escolha para as próximas aberturas do editor. Aceita a pasta do jogo, a
+ * pasta game\data ou uma pasta mãe que contenha a pasta do jogo.
+ */
+export function UseDataDir(path: string): $CancellablePromise<string> {
+    return $Call.ByID(3744504771, path);
 }
 
 /**

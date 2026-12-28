@@ -2,8 +2,10 @@ package services
 
 import (
 	"fmt"
+	"os"
 	"path/filepath"
 	"sort"
+	"strings"
 	"sync"
 
 	"thebigs2editor/internal/codec"
@@ -11,8 +13,9 @@ import (
 
 // EditorService é o serviço Wails que serve o codec Go ao frontend.
 type EditorService struct {
-	dataDir string
-	saveMu  sync.Mutex
+	dataDir        string
+	rememberNotice string
+	saveMu         sync.Mutex
 
 	bgMu       sync.Mutex
 	bgArchives map[string]bgCachedArchive
@@ -57,12 +60,34 @@ func (s *EditorService) resolve() (string, error) {
 	if s.dataDir != "" {
 		return s.dataDir, nil
 	}
+	// TB2_GAME_DATA é uma escolha explícita do usuário/ambiente e tem prioridade
+	// sobre a pasta lembrada pelo editor.
+	if strings.TrimSpace(os.Getenv("TB2_GAME_DATA")) != "" {
+		dir, err := GameDataDir()
+		if err != nil {
+			return "", err
+		}
+		s.dataDir = dir
+		return dir, nil
+	}
+	if saved := loadSavedGameDir(); saved != "" {
+		s.dataDir = saved
+		return saved, nil
+	}
 	dir, err := GameDataDir()
 	if err != nil {
 		return "", err
 	}
 	s.dataDir = dir
 	return dir, nil
+}
+
+// takeRememberNotice devolve (uma única vez) o aviso de que a pasta escolhida
+// foi carregada mas não pôde ser lembrada para a próxima abertura.
+func (s *EditorService) takeRememberNotice() string {
+	notice := s.rememberNotice
+	s.rememberNotice = ""
+	return notice
 }
 
 // DataDir devolve o diretório game/data resolvido.
@@ -73,7 +98,7 @@ func (s *EditorService) DataDir() (string, error) { return s.resolve() }
 func (s *EditorService) SetDataDir(path string) error {
 	resolved, ok := resolveGameDataCandidate(path)
 	if !ok {
-		return fmt.Errorf("diretório inválido: %s não contém database/players.bcd", path)
+		return invalidGameDataDirError(path)
 	}
 	if filepath.Clean(s.dataDir) != filepath.Clean(resolved) {
 		s.dataDir = resolved
@@ -98,6 +123,7 @@ type FileInfo struct {
 type Status struct {
 	Found          bool       `json:"found"`
 	DataDir        string     `json:"dataDir"`
+	Notice         string     `json:"notice,omitempty"`
 	GameRunning    bool       `json:"gameRunning"`
 	GameCheckKnown bool       `json:"gameCheckKnown"`
 	Players        int        `json:"players"`
@@ -121,7 +147,7 @@ func (s *EditorService) Status() (Status, error) {
 	if err != nil {
 		return Status{Found: false}, nil
 	}
-	st := Status{Found: true, DataDir: dir}
+	st := Status{Found: true, DataDir: dir, Notice: s.takeRememberNotice()}
 	running, known := GameRunning()
 	st.GameRunning = running
 	st.GameCheckKnown = known

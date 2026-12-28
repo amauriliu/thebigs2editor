@@ -10,11 +10,17 @@ Como usar:
 2. Execute "Iniciar Editor.cmd" ou "thebigs2editor.exe".
    - Se o Windows SmartScreen avisar que o aplicativo nao e reconhecido, clique em
      "Mais informacoes" e depois em "Executar assim mesmo".
-3. O editor NAO inclui os dados do The Bigs 2. Aponte para a pasta "game\data" da sua copia
-   legal do jogo:
-   - use a opcao de escolher a pasta de dados na interface do editor; ou
+3. O editor NAO inclui os dados do The Bigs 2. Na primeira vez, se ele nao encontrar o jogo,
+   abre uma tela de boas-vindas: clique em "Escolher a pasta do jogo...", indique a pasta
+   onde o The Bigs 2 esta instalado (a que contem a pasta game) ou a pasta game\data e
+   confirme. O editor confere os arquivos, abre a tela inicial e lembra da escolha nas
+   proximas vezes. Nada e alterado nessa etapa.
+   Outras formas de apontar o jogo:
+   - digitar o caminho na tela inicial ou trocar a pasta em Configuracoes > Pasta do jogo; ou
    - defina a variavel de ambiente TB2_GAME_DATA=C:\...\The Bigs 2\game\data antes de abrir; ou
    - coloque a pasta "game\data" ao lado do executavel (ou o executavel dentro da pasta do jogo).
+   Cada tela tem um "Guia desta tela" com: Onde estou? O que posso fazer aqui? O que
+   acontece depois que eu clico?
 4. Ao salvar, o editor cria backups automaticamente. Ainda assim, mantenha uma copia dos seus dados.
 
 Programas de midia (tools_bin):

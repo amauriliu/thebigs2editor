@@ -18,9 +18,19 @@ type HelpSection = { icon: React.ReactNode; title: string; items: string[] };
 const SECTIONS: HelpSection[] = [
   {
     icon: <IconFolder className="h-4 w-4" />,
+    title: "Primeiros passos: onde está o jogo?",
+    items: [
+      "Se o editor ainda não sabe onde o The Bigs 2 está instalado, ele abre uma tela de boas-vindas. Clique em “Escolher a pasta do jogo…”, indique a pasta do jogo (a que contém a pasta game) ou a própria game\\data e confirme.",
+      "O editor confere se o jogo está lá, passa a ler dessa pasta e lembra da escolha nas próximas vezes. Se você cancelar ou escolher a pasta errada, nada muda e o editor explica o que fazer.",
+      "Você também pode digitar o caminho na tela inicial, trocar a pasta em Configurações › Pasta do jogo, definir a variável TB2_GAME_DATA ou colocar o executável ao lado da pasta do jogo.",
+      "Em todas as telas, o quadro “Guia desta tela” responde: Onde estou? O que posso fazer aqui? O que acontece depois que eu clico?",
+    ],
+  },
+  {
+    icon: <IconFolder className="h-4 w-4" />,
     title: "Pastas e origens individuais (Início)",
     items: [
-      "A pasta coletiva é definida uma vez (o editor procura game/data ao lado do executável, em subpastas, ou pela variável TB2_GAME_DATA).",
+      "A pasta coletiva é definida uma vez: na tela de boas-vindas, na tela inicial, em Configurações › Pasta do jogo, pela variável TB2_GAME_DATA ou ao lado do executável. O editor lembra da pasta escolhida.",
       "Em Início › Origens individuais por conjunto de dados você escolhe uma pasta diferente só para um conjunto: uniformes de teste, texturas 3D de jogadores (models/players), heads, áudio, textos, telas, fotos etc.",
       "Itens de pasta (ex.: models/players) usam a pasta escolhida diretamente; itens de arquivo (ex.: database/players.bcd) procuram um arquivo de mesmo nome dentro da pasta escolhida.",
       "“Usar padrão” remove a origem individual e volta à pasta coletiva; “Limpar todas as origens” faz isso para todos os conjuntos desta pasta do jogo. Nada é movido ou apagado no disco.",

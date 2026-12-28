@@ -39,9 +39,9 @@ export function HomePage(props: {
       {
         key: "origin",
         label: "Origem",
-        value: (f) => (f.manual ? "manual" : "automático"),
-        filterValue: (f) => `${f.manual ? "manual" : "automático"} ${f.rel ?? ""} ${f.path ?? ""}`,
-        placeholder: "manual/automático…",
+        value: (f) => (f.manual ? "adicionado" : "do jogo"),
+        filterValue: (f) => `${f.manual ? "adicionado" : "do jogo"} ${f.rel ?? ""} ${f.path ?? ""}`,
+        placeholder: "adicionado/do jogo…",
       },
       {
         key: "size",
@@ -89,9 +89,9 @@ export function HomePage(props: {
         const chosen = await EditorService.PickDataDir();
         if (!chosen) return;
         await onReload();
-        onToast("ok", `Pasta do jogo alterada para ${chosen}`);
+        onToast("ok", `Pronto! O editor agora está lendo o jogo em ${chosen}. Nada foi alterado nos arquivos.`);
       } catch (err) {
-        onToast("err", `Não foi possível usar a pasta: ${errorText(err)}`);
+        onToast("err", `${errorText(err)} Nada foi alterado; você pode tentar de novo.`);
       }
     });
 
@@ -99,15 +99,15 @@ export function HomePage(props: {
     run("Abrindo pasta…", async () => {
       const path = pathInput.trim();
       if (!path) {
-        onToast("err", "Digite o caminho da pasta do jogo (ou de game\\data).");
+        onToast("err", "Digite o caminho da pasta do jogo (a que contém a pasta game) ou da pasta game\\data.");
         return;
       }
       try {
-        await EditorService.SetDataDir(path);
+        const chosen = await EditorService.UseDataDir(path);
         await onReload();
-        onToast("ok", `Pasta do jogo alterada para ${path}`);
+        onToast("ok", `Pronto! O editor agora está lendo o jogo em ${chosen || path}. Nada foi alterado nos arquivos.`);
       } catch (err) {
-        onToast("err", `Não foi possível usar a pasta: ${errorText(err)}`);
+        onToast("err", `${errorText(err)} Nada foi alterado; você pode tentar de novo.`);
       }
     });
 
@@ -117,12 +117,12 @@ export function HomePage(props: {
         const added = await EditorService.PickMonitoredFiles();
         if (added > 0) {
           await onReload();
-          onToast("ok", `${added} arquivo(s) adicionado(s) aos monitorados (somente leitura).`);
+          onToast("ok", `${added} arquivo(s) adicionado(s) à lista de acompanhados. Eles só são lidos, nunca alterados.`);
         } else if (added === 0) {
-          onToast("ok", "Nenhum arquivo novo adicionado aos monitorados.");
+          onToast("ok", "Nenhum arquivo novo adicionado à lista de acompanhados.");
         }
       } catch (err) {
-        onToast("err", `Não foi possível adicionar arquivos: ${errorText(err)}`);
+        onToast("err", `Não consegui adicionar os arquivos: ${errorText(err)} Nada foi alterado.`);
       }
     });
 
@@ -131,23 +131,23 @@ export function HomePage(props: {
       try {
         await EditorService.RemoveMonitoredFile(path);
         await onReload();
-        onToast("ok", `Arquivo removido da lista de monitorados (o arquivo não foi apagado).`);
+        onToast("ok", "Arquivo removido da lista de acompanhados. O arquivo continua no disco; nada foi apagado.");
       } catch (err) {
-        onToast("err", `Não foi possível remover: ${errorText(err)}`);
+        onToast("err", `Não consegui remover o arquivo: ${errorText(err)} Nada foi alterado.`);
       }
     });
 
   const clearManualFiles = () =>
     run("Limpando…", async () => {
-      if (!window.confirm(`Remover os ${manualFiles.length} arquivo(s) monitorados manuais desta pasta?\n\nOs arquivos no disco não são apagados.`)) {
+      if (!window.confirm(`Remover os ${manualFiles.length} arquivo(s) adicionados por você da lista de acompanhados?\n\nOs arquivos no disco não são apagados.`)) {
         return;
       }
       try {
         await EditorService.ClearMonitoredFiles();
         await onReload();
-        onToast("ok", "Arquivos monitorados manuais removidos (nada foi apagado do disco).");
+        onToast("ok", "Arquivos removidos da lista de acompanhados. Nada foi apagado do disco.");
       } catch (err) {
-        onToast("err", `Não foi possível limpar: ${errorText(err)}`);
+        onToast("err", `Não consegui limpar a lista: ${errorText(err)} Nada foi alterado.`);
       }
     });
 
@@ -156,70 +156,70 @@ export function HomePage(props: {
       page: "players",
       title: "Jogadores",
       value: String(status.players),
-      sub: "registros em players.bcd",
+      sub: "nome, habilidades, arremessos e aparência",
       icon: <IconUsers className="h-5 w-5" />,
     },
     {
       page: "teams",
       title: "Times",
       value: String(status.teams),
-      sub: "times em teams.bcd",
+      sub: "cidade, nome, liga e divisão",
       icon: <IconShield className="h-5 w-5" />,
     },
     {
       page: "rosters",
       title: "Elencos",
       value: "45",
-      sub: "30 MLB + 14 extras/outras ligas + lendas",
+      sub: "30 times da MLB + outras ligas e lendas",
       icon: <IconList className="h-5 w-5" />,
     },
     {
       page: "uniforms",
       title: "Uniformes",
       value: String(status.uniforms),
-      sub: "registros em uniforms.bcd",
+      sub: "cores, estilo e padrões",
       icon: <IconShirt className="h-5 w-5" />,
     },
     {
       page: "kits",
       title: "Kits em campo",
       value: "146 uniformes",
-      sub: "models/players/*.tex — camadas, relevo, mipmaps e PNGs",
+      sub: "texturas das roupas durante a partida",
       icon: <IconShirt className="h-5 w-5" />,
     },
     {
       page: "backgrounds",
       title: "Telas e vídeos",
       value: "276",
-      sub: "9 grupos — 239 imagens + 37 vídeos .bik",
+      sub: "imagens de fundo, logotipos e vídeos de abertura",
       icon: <IconImage className="h-5 w-5" />,
     },
     {
       page: "heads",
       title: "Heads e fotos",
       value: "831 + 639",
-      sub: "heads .big na pasta heads/ + fotos em photos.big",
+      sub: "rostos 3D e fotos 2D dos jogadores",
       icon: <IconFace className="h-5 w-5" />,
     },
     {
       page: "texts",
       title: "Textos do jogo",
       value: "3687 + 33",
-      sub: "globstr.bcs, music.txt e ditty.txt — .txt e pacotes de idioma",
+      sub: "textos de interface, músicas e frases",
       icon: <IconText className="h-5 w-5" />,
     },
     {
       page: "audio",
       title: "Áudio",
       value: "6 bancos",
-      sub: "music, ditties, annoname, paname, announce, pa — WAV, .xma e eventos",
+      sub: "música, anúncios e narração — ouvir e trocar",
       icon: <IconAudio className="h-5 w-5" />,
     },
     {
       page: "catalogs",
       title: "Catálogos",
-      value: "Power-ups",
-      sub: "boosts, arremessos e aparência",
+      value: "Consulta",
+      sub: "posições, arremessos, power-ups e aparência",
       icon: <IconBook className="h-5 w-5" />,
     },
   ];
@@ -237,9 +237,9 @@ export function HomePage(props: {
         <div className="text-[11px] font-bold uppercase tracking-[0.25em] text-accent-400">Port Go + Wails</div>
         <h1 className="text-2xl font-bold text-slate-100">The Bigs 2 — Editor</h1>
         <p className="max-w-3xl text-sm leading-relaxed text-slate-400">
-          Nova interface em React + TypeScript + Tailwind sobre o codec portado para Go. Cada operação é validada
-          contra o corpus dourado gerado pelo codec Python (mesmos bytes, mesmos hashes). Toda gravação passa por
-          guarda do jogo fechado, backup verificado e substituição atômica.
+          Aqui você vê um resumo do The Bigs 2 que o editor encontrou e a pasta que está sendo usada. Escolha um
+          cartão para abrir uma área de edição. Navegar não altera nada no jogo: cada gravação só acontece quando você
+          clica em Salvar, e o editor guarda uma cópia do arquivo original antes de trocar.
         </p>
       </div>
 
@@ -260,12 +260,17 @@ export function HomePage(props: {
           <div>
             <div className="text-sm font-semibold text-slate-100">{guardLabel}</div>
             <div className="text-xs text-slate-400">
-              Gravar com o jogo aberto é bloqueado: o recomp lê <code className="text-slate-300">game\data</code>{" "}
-              direto e a alteração poderia ser perdida.
+              {status.gameRunning
+                ? "Feche o The Bigs 2 e clique em Recarregar. Enquanto ele estiver aberto, o editor não grava nada."
+                : status.gameCheckKnown
+                  ? "Tudo certo para gravar: cada alteração só é aplicada quando você clica em Salvar, e o original é copiado antes."
+                  : "Não consegui confirmar se o jogo está fechado; por segurança, a gravação fica bloqueada. Clique em Recarregar ou feche o jogo e tente de novo."}
             </div>
           </div>
         </div>
-        <Badge tone={guardTone}>{status.gameRunning ? "BLOQUEADO" : status.gameCheckKnown ? "OK" : "INDETERMINADO"}</Badge>
+        <Badge tone={guardTone}>
+          {status.gameRunning ? "GRAVAÇÃO BLOQUEADA" : status.gameCheckKnown ? "GRAVAÇÃO LIBERADA" : "BLOQUEADA POR SEGURANÇA"}
+        </Badge>
       </Card>
 
       <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
@@ -290,8 +295,11 @@ export function HomePage(props: {
         <Card className="lg:col-span-3">
           <div className="border-b border-ink-700/70 px-5 py-3">
             <div className="flex flex-wrap items-center gap-2">
-              <div className="text-sm font-semibold text-slate-100">Arquivos monitorados</div>
-              <Badge tone="neutral">{autoFiles.length} do jogo + {manualFiles.length} {manualFiles.length === 1 ? "manual" : "manuais"}</Badge>
+              <div className="text-sm font-semibold text-slate-100">Arquivos do jogo acompanhados</div>
+              <Badge tone="neutral">
+                {autoFiles.length} do jogo + {manualFiles.length}{" "}
+                {manualFiles.length === 1 ? "adicionado por você" : "adicionados por você"}
+              </Badge>
               {filesTable.activeFilterCount > 0 ? (
                 <button
                   type="button"
@@ -308,36 +316,65 @@ export function HomePage(props: {
 
           <div className="space-y-2 border-b border-ink-700/70 bg-ink-900/30 px-5 py-3">
             <div className="flex flex-wrap items-center gap-2">
-              <Button tone="primary" className="text-xs" disabled={!!busy} onClick={() => void pickDataDir()} title="Abrir o seletor de pasta do jogo">
-                {busy === "Escolhendo pasta…" ? "Abrindo seletor…" : "Escolher pasta do jogo…"}
+              <Button
+                tone="primary"
+                className="text-xs"
+                disabled={!!busy}
+                onClick={() => void pickDataDir()}
+                title="Abre uma janela do Windows para você escolher onde o The Bigs 2 está instalado. O editor confere se o jogo está lá e lembra da escolha; nada é alterado."
+              >
+                {busy === "Escolhendo pasta…" ? "Abrindo a janela de pastas…" : "Escolher pasta do jogo…"}
               </Button>
-              <Button className="text-xs" disabled={!!busy} onClick={() => void addManualFiles()} title="Escolher arquivos de outros locais para acompanhar tamanho e SHA-256 (somente leitura)">
-                {busy === "Escolhendo arquivos…" ? "Abrindo seletor…" : "Adicionar arquivos monitorados…"}
+              <Button
+                className="text-xs"
+                disabled={!!busy}
+                onClick={() => void addManualFiles()}
+                title="Escolher outros arquivos do seu computador só para conferir tamanho e código de verificação (SHA-256). Eles são apenas lidos, nunca alterados."
+              >
+                {busy === "Escolhendo arquivos…" ? "Abrindo a janela de arquivos…" : "Acompanhar outros arquivos…"}
               </Button>
               {manualFiles.length > 0 ? (
-                <Button tone="ghost" className="text-xs" disabled={!!busy} onClick={() => void clearManualFiles()}>
-                  Limpar manuais
+                <Button
+                  tone="ghost"
+                  className="text-xs"
+                  disabled={!!busy}
+                  onClick={() => void clearManualFiles()}
+                  title="Remove da lista os arquivos adicionados por você. Os arquivos continuam no disco; nada é apagado."
+                >
+                  Limpar adicionados
                 </Button>
               ) : null}
+            </div>
+            <div className="text-[11px] leading-relaxed text-slate-400">
+              Ao clicar em “Escolher pasta do jogo…”, o Windows abre uma janela para você localizar a pasta onde o The
+              Bigs 2 está instalado (ou a pasta game\data). O editor confere se o jogo está lá, passa a ler dessa pasta
+              e lembra da escolha na próxima vez. Se você cancelar, nada muda.
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <input
                 className={inputCls + " min-w-[220px] flex-1 py-1.5 font-mono text-[11px]"}
-                placeholder="Cole aqui o caminho da pasta do jogo (ou de game\data)…"
+                placeholder="Ou cole aqui o caminho da pasta do jogo (a que contém a pasta game) ou de game\data…"
                 value={pathInput}
                 onChange={(e) => setPathInput(e.target.value)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter") void useTypedPath();
                 }}
               />
-              <Button className="text-xs" disabled={!!busy} onClick={() => void useTypedPath()} title="Usar a pasta digitada (valida database/players.bcd)">
-                {busy === "Abrindo pasta…" ? "Validando…" : "Usar esta pasta"}
+              <Button
+                className="text-xs"
+                disabled={!!busy}
+                onClick={() => void useTypedPath()}
+                title="Confere o caminho digitado, passa a usar essa pasta do jogo e lembra da escolha. Se a pasta estiver errada, nada muda."
+              >
+                {busy === "Abrindo pasta…" ? "Conferindo…" : "Usar esta pasta"}
               </Button>
             </div>
             <div className="text-[10px] leading-relaxed text-slate-500">
-              Os 5 arquivos <code className="font-mono">.bcd</code> do jogo são acompanhados automaticamente. Os arquivos
-              manuais podem estar em qualquer pasta e são apenas lidos (tamanho e SHA-256), nunca gravados. A lista manual
-              fica salva nas configurações do editor, separada por pasta do jogo.
+              Digitou o caminho? Ao clicar em “Usar esta pasta”, o editor confere se encontrou o The Bigs 2 nela, passa
+              a ler dessa pasta e lembra da escolha na próxima vez. Se a pasta estiver errada, o editor avisa e nada
+              muda. O editor também acompanha automaticamente os arquivos principais do jogo e mostra o tamanho e o
+              código de verificação (SHA-256) de cada um. Os arquivos adicionados por você podem estar em qualquer
+              pasta e são apenas lidos, nunca alterados.
             </div>
           </div>
 
@@ -363,7 +400,7 @@ export function HomePage(props: {
                       ) : null}
                     </td>
                     <td className="px-3 py-2 align-top">
-                      {f.manual ? <Badge tone="info">manual</Badge> : <Badge tone="neutral">automático</Badge>}
+                      {f.manual ? <Badge tone="info">adicionado</Badge> : <Badge tone="neutral">do jogo</Badge>}
                     </td>
                     <td className="whitespace-nowrap px-3 py-2 align-top tabular-nums text-slate-400">
                       {f.missing ? "—" : formatBytes(f.size)}
@@ -378,7 +415,7 @@ export function HomePage(props: {
                           disabled={!!busy}
                           onClick={() => void removeManualFile(f.path || f.rel || f.name)}
                           className="rounded-md px-2 py-0.5 text-[11px] font-semibold text-rose-300 hover:bg-rose-500/10 disabled:opacity-40"
-                          title="Remover da lista de monitorados (não apaga o arquivo)"
+                          title="Remove da lista de acompanhados (o arquivo não é apagado)"
                         >
                           Remover
                         </button>
@@ -400,72 +437,67 @@ export function HomePage(props: {
 
         <Card className="lg:col-span-2">
           <div className="border-b border-ink-700/70 px-5 py-3">
-            <div className="text-sm font-semibold text-slate-100">Etapas da migração</div>
-            <div className="text-xs text-slate-500">Python → Go + Wails</div>
+            <div className="text-sm font-semibold text-slate-100">O que já funciona neste editor</div>
+            <div className="text-xs text-slate-500">Recursos disponíveis nesta versão</div>
           </div>
           <ul className="space-y-2.5 px-5 py-4 text-sm">
             <li className="flex gap-2 text-slate-300">
               <span className="mt-0.5 text-emerald-400">✔</span>
               <span>
-                <b>Codec (players, teams, uniforms, rosters, stadiums, catálogos)</b> portado para Go com testes
-                diferenciais contra o Python.
+                <b>Jogadores, times, uniformes e elencos</b>: nome, atributos, aparência, arremessos, escalações,
+                rotações e trocas entre times.
               </span>
             </li>
             <li className="flex gap-2 text-slate-300">
               <span className="mt-0.5 text-emerald-400">✔</span>
               <span>
-                <b>UI React/TS/Tailwind no Wails v3</b>: edição de jogadores (aparência, habilidades, power-ups,
-                arremessos), times, uniformes, trocas de elencos e consulta de catálogos.
+                <b>Telas e vídeos</b>: imagens de fundo, logotipos e vídeos de abertura, com prévia, troca e cópia do
+                original.
               </span>
             </li>
             <li className="flex gap-2 text-slate-300">
               <span className="mt-0.5 text-emerald-400">✔</span>
               <span>
-                <b>Telas e vídeos (backgrounds)</b>: 9 grupos, 239 texturas BCT e 37 vídeos Bink com prévias
-                PNG/MP4, troca de imagens/vídeos e gravação atômica com backup verificado.
+                <b>Heads e fotos</b>: rostos 3D e fotos 2D dos jogadores, com prévia, importação, exportação e
+                instruções de troca.
               </span>
             </li>
             <li className="flex gap-2 text-slate-300">
               <span className="mt-0.5 text-emerald-400">✔</span>
               <span>
-                <b>Heads 3D e fotos 2D</b>: seletor de heads com prévia .tex em PNG, importação/exportação com backup,
-                instruções manuais de troca e editor de fotos 256×256 em lote no photos.big.
+                <b>Textos do jogo</b>: textos de interface, músicas e frases, com busca, edição, exportar/importar .txt
+                e pacotes de idioma.
               </span>
             </li>
             <li className="flex gap-2 text-slate-300">
               <span className="mt-0.5 text-emerald-400">✔</span>
               <span>
-                <b>Textos do jogo</b>: globstr.bcs, music.txt e ditty.txt com busca, edição em lote, exportar/importar
-                .txt e pacotes de idioma.
+                <b>Áudio</b>: música, anúncios e narração, com prévia, exportação em WAV, importação e nomes de eventos.
               </span>
             </li>
             <li className="flex gap-2 text-slate-300">
               <span className="mt-0.5 text-emerald-400">✔</span>
               <span>
-                <b>Áudio</b>: 6 bancos .big (música, walk-ups e narração), títulos via manifestos, prévia/exportação
-                WAV por vgmstream/ffmpeg, importação .xma e mapeamento de eventos.
+                <b>Kits em campo</b>: texturas das roupas durante a partida, com prévia, troca de imagens e reparo com
+                cópia do original.
               </span>
             </li>
             <li className="flex gap-2 text-slate-300">
               <span className="mt-0.5 text-emerald-400">✔</span>
               <span>
-                <b>Kits em campo (mips/relief)</b>: camadas de <code>models/players/*.tex</code> com prévia,
-                exportação/importação PNG, limpeza automática de relevo (porta de <code>relief.py</code>),
-                regeneração e reparo de mipmaps com backup verificado.
-              </span>
-            </li>
-            <li className="flex gap-2 text-slate-300">
-              <span className="mt-0.5 text-emerald-400">✔</span>
-              <span>
-                <b>Elencos completos e escalações</b>: os 45 blocos de <code>rosters.bcd</code> (30 MLB, 14 extras/outras
-                ligas e lendas), trocas entre os 30 MLB e edição dos 4 presets de lineup/rotação por bloco.
+                <b>Ferramentas</b>: validar os dados do jogo e exportar/importar pacotes de alterações .tb2pack com
+                confirmação.
               </span>
             </li>
             <li className="flex gap-2 text-slate-500">
               <span className="mt-0.5 text-slate-600">□</span>
-              <span>Estádios e empacotador headXXXX.big.</span>
+              <span>Ainda não disponível: edição de estádios e criação de pacotes de rosto (headXXXX.big).</span>
             </li>
           </ul>
+          <div className="border-t border-ink-700/70 px-5 py-3 text-[11px] leading-relaxed text-slate-500">
+            Toda gravação confere os dados, guarda uma cópia do arquivo original e só então substitui o arquivo. Se
+            algo falhar, o original é mantido.
+          </div>
         </Card>
       </div>
     </div>

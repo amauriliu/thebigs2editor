@@ -2,8 +2,9 @@ import { useCallback, useEffect, useState } from "react";
 import { EditorService } from "../../bindings/thebigs2editor/internal/services";
 import type { Settings } from "../../bindings/thebigs2editor/internal/services/models";
 import { Badge, Button, Card, cx, errorText, selectCls } from "../components/ui";
-import { IconReset, IconSettings } from "../components/icons";
+import { IconFolder, IconReset, IconSettings } from "../components/icons";
 import { LANGUAGES, normalizeLanguage, type Language } from "../i18n";
+import type { Status } from "../../bindings/thebigs2editor/internal/services/models";
 
 const START_OPTIONS: Array<{ value: string; label: string; hint: string }> = [
   { value: "home", label: "Início", hint: "Visão geral e arquivos monitorados" },
@@ -62,16 +63,19 @@ function ToggleRow(props: {
 }
 
 export function SettingsPage(props: {
+  status?: Status | null;
+  onReload?: () => Promise<unknown> | void;
   onToast: (kind: "ok" | "err", text: string) => void;
   onChanged?: (settings: Settings) => void;
   language?: Language | string;
   onLanguageChange?: (language: Language) => void;
 }) {
-  const { onToast, onChanged, language, onLanguageChange } = props;
+  const { status, onReload, onToast, onChanged, language, onLanguageChange } = props;
   const [saved, setSaved] = useState<Settings | null>(null);
   const [draft, setDraft] = useState<Settings | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [pickBusy, setPickBusy] = useState(false);
 
   // O idioma também pode ser trocado pelo seletor lateral: mantém o rascunho
   // desta página em sincronia com o valor já aplicado/persistido pelo App.
@@ -129,11 +133,29 @@ export function SettingsPage(props: {
       setSaved(normalized);
       setDraft(normalized);
       onChanged?.(normalized);
-      onToast("ok", "Configurações salvas. A página inicial vale na próxima abertura do editor.");
+      onToast("ok", "Configurações salvas. A página inicial escolhida passa a valer na próxima vez que você abrir o editor.");
     } catch (err) {
       onToast("err", `Não foi possível salvar as configurações: ${errorText(err)}`);
     } finally {
       setSaving(false);
+    }
+  };
+
+  const pickDataDir = async () => {
+    if (pickBusy) return;
+    setPickBusy(true);
+    try {
+      const chosen = await EditorService.PickDataDir();
+      if (!chosen) {
+        onToast("ok", "Nenhuma pasta foi escolhida. A pasta do jogo continua a mesma e nada foi alterado.");
+        return;
+      }
+      await onReload?.();
+      onToast("ok", `Pronto! O editor agora está lendo o jogo em ${chosen}. Nada foi alterado nos arquivos.`);
+    } catch (err) {
+      onToast("err", `${errorText(err)} Nada foi alterado; você pode tentar de novo.`);
+    } finally {
+      setPickBusy(false);
     }
   };
 
@@ -158,6 +180,39 @@ export function SettingsPage(props: {
           </Card>
         ) : (
           <>
+            <Card className="p-5">
+              <div className="mb-3 flex flex-wrap items-center gap-2">
+                <div className="text-sm font-semibold text-slate-100">Pasta do jogo</div>
+                <Badge tone="neutral">de onde o editor lê e grava os dados</Badge>
+              </div>
+              <p className="text-xs leading-relaxed text-slate-400">
+                O editor está usando os arquivos do The Bigs 2 instalados nesta pasta:
+              </p>
+              <div className="mt-2 break-all rounded-lg border border-ink-700/70 bg-ink-900/50 px-3 py-2 font-mono text-[11px] text-slate-300">
+                {status?.dataDir || "Pasta ainda não informada"}
+              </div>
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <Button
+                  tone="primary"
+                  className="text-xs"
+                  disabled={pickBusy}
+                  onClick={() => void pickDataDir()}
+                  title="Abre uma janela do Windows para escolher a pasta do The Bigs 2. O editor confere se o jogo está lá e lembra da escolha; nada é alterado."
+                >
+                  <IconFolder className="h-4 w-4" />
+                  {pickBusy ? "Abrindo a janela de pastas…" : "Escolher outra pasta do jogo…"}
+                </Button>
+              </div>
+              <div className="mt-2 space-y-1 text-[11px] leading-relaxed text-slate-500">
+                <div>
+                  Ao clicar no botão, o Windows abre uma janela para você escolher a pasta onde o The Bigs 2 está
+                  instalado (a que contém a pasta game) ou a pasta game\data. Ao confirmar, o editor confere se o jogo
+                  está lá, passa a usar a nova pasta e lembra da escolha na próxima vez.
+                </div>
+                <div>Se você cancelar ou escolher uma pasta sem o jogo, nada muda. Nenhum arquivo é alterado nesta tela.</div>
+              </div>
+            </Card>
+
             <Card className="p-5">
               <div className="mb-3 flex items-center gap-2">
                 <div className="text-sm font-semibold text-slate-100">Idioma do editor</div>
@@ -276,11 +331,11 @@ export function SettingsPage(props: {
             </div>
 
             <div className="rounded-xl border border-ink-700/70 bg-ink-900/40 px-4 py-3 text-[11px] leading-relaxed text-slate-500">
-              <b className="text-slate-400">Sobre as gravações:</b> todas as alterações em arquivos do jogo passam pelo
-              backend Go, que exige o jogo fechado, cria backup verificado ao lado do original, grava em arquivo
-              temporário com <code className="font-mono">fsync</code> e troca com rename atômico. Pacotes
-              <code className="ml-1 font-mono">.tb2pack</code> validam tamanho e SHA-256 de cada arquivo antes de qualquer
-              substituição.
+              <b className="text-slate-400">O que acontece quando você grava:</b> toda alteração nos arquivos do jogo
+              passa por estas etapas: o The Bigs 2 precisa estar fechado; o editor guarda uma cópia do arquivo
+              original; grava em um arquivo temporário e só então substitui o original. Se algo falhar, o original é
+              mantido. Pacotes <code className="font-mono">.tb2pack</code> também conferem o tamanho e o código de
+              verificação (SHA-256) de cada arquivo antes de substituir qualquer coisa.
             </div>
           </>
         )}

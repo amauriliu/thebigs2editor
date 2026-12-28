@@ -13,17 +13,25 @@ que **não é incluído neste repositório**; consulte “Corpus dourado” e `g
 Para **usar o editor** não é preciso instalar Go, Node ou Wails: baixe o pacote portátil pronto
 em **[Releases](https://github.com/amauriliu/thebigs2editor/releases/latest)**.
 
-1. Na página de Releases, baixe `TheBigs2Editor-v0.1.0-portable.zip` (ou o arquivo da versão
+1. Na página de Releases, baixe `TheBigs2Editor-v0.2.0-portable.zip` (ou o arquivo da versão
    mais recente).
 2. Extraia o ZIP por completo (por exemplo em `C:\TheBigs2Editor`) e execute
    `thebigs2editor.exe` ou `Iniciar Editor.cmd`.
 3. O pacote já inclui `tools_bin/` (FFmpeg/FFprobe LGPL, vgmstream e o BinkVideoEditor em
    `tools_bin\bink`), então as prévias de vídeo/áudio e a criação de `.bik` funcionam sem
    instalar nada além do editor.
-4. Aponte o editor para os dados do jogo (`game\data` do The Bigs 2) pela própria interface,
-   ou defina a variável de ambiente `TB2_GAME_DATA` com o caminho completo de `game\data`, ou
-   coloque o executável dentro/ao lado da pasta do jogo. Os dados do jogo **não** são
-   distribuídos no repositório nem no ZIP: use uma cópia legal do The Bigs 2.
+4. Na primeira vez, se o editor ainda não souber onde o jogo está, ele abre uma tela de
+   boas-vindas explicando o que fazer. Clique em **Escolher a pasta do jogo…**, indique a
+   pasta onde o The Bigs 2 está instalado (a que contém a pasta `game`) ou a própria
+   `game\data` e confirme: o editor confere os arquivos, abre a tela inicial e lembra da
+   escolha nas próximas vezes (em `%APPDATA%\TheBigs2Editor\game_dir.json`). Você também pode
+   digitar o caminho na tela inicial, trocar a pasta depois em **Configurações → Pasta do
+   jogo**, definir a variável de ambiente `TB2_GAME_DATA` com o caminho completo de
+   `game\data` ou colocar o executável dentro/ao lado da pasta do jogo. Cancelar ou escolher
+   uma pasta errada não altera nada. Os dados do jogo **não** são distribuídos no repositório
+   nem no ZIP: use uma cópia legal do The Bigs 2.
+5. Cada tela traz um **Guia desta tela** com três respostas em linguagem simples: *Onde
+   estou?*, *O que posso fazer aqui?* e *O que acontece depois que eu clico?*.
 
 Requisitos: Windows 10/11 (x64) com WebView2 (já incluído no Windows atualizado) e uma cópia
 do The Bigs 2. O executável não é assinado digitalmente; se o Windows SmartScreen avisar, use
@@ -58,8 +66,8 @@ go vet ./internal/...
 go test ./internal/... -skip 'TestBackgroundCatalogMatchesGoldenDiscovery'
 
 wails3 build -nocolour                 # gera bin\thebigs2editor.exe
-powershell -ExecutionPolicy Bypass -File .\build-portable.ps1 -Version 0.1.0
-# gera dist-portable\TheBigs2Editor-v0.1.0-portable.zip
+powershell -ExecutionPolicy Bypass -File .\build-portable.ps1 -Version 0.2.0
+# gera dist-portable\TheBigs2Editor-v0.2.0-portable.zip
 ```
 
 Edite em uma branch (`git switch -c minha-alteracao`), faça commit/push e abra um Pull Request
@@ -164,9 +172,12 @@ BinkVideoEditor estão nas seções abaixo.
   `<config>\TheBigs2Editor\monitored_files.json` (override `TB2_MONITORED_CONFIG`),
   separada por pasta de dados (`dirs[dataDir]`); nomes redigidos podem ser removidos ou
   limpos sem apagar nada do disco. Arquivos ausentes aparecem com `Missing=true`/badge
-  “ausente”. `PickDataDir` escolhe outra pasta do jogo (`data`, `game/data`, `game` ou raiz
-  do jogo) via `SetDataDir`, que limpa os caches em memória. Nenhuma escrita é feita nos
-  arquivos monitorados.
+  “ausente”. `PickDataDir` abre o seletor nativo de pasta e `UseDataDir` valida a escolha
+  (pasta do jogo, `game\data`, subpasta `data`/`game` ou pasta mãe que contenha a pasta do
+  jogo), limpa os caches em memória e grava a escolha em `game_dir.json`
+  (`TB2_GAME_DIR_CONFIG` redireciona em testes), separado de `settings.json`; `SetDataDir`
+  continua valendo só na sessão. Cancelar o seletor devolve `""` sem erro. Nenhuma escrita é
+  feita nos arquivos monitorados.
 - Elencos (`editor.go` + `rosters.go`): `Rosters` devolve os 45 blocos com nome/grupo
   (`mlb`, `extras`, `legends`) e os 4 presets de escalação; `SaveRosterPresets` grava em
   lote os presets editados (`RosterPresetEdit`: bloco/preset + `lineup` + `battingOrder`),
@@ -243,8 +254,10 @@ BinkVideoEditor estão nas seções abaixo.
   sem backup compatível são reportados sem corromper o arquivo. `ExportKitPNG` usa diálogo
   nativo e recusa sobrescrever a origem ou arquivos protegidos; prévia PNG via rota HTTP
   `GET/HEAD /api/kits/preview?rel=...&entry=...&w=...` (400/404/405), nunca RGBA por JSON.
-- Localização de `game/data`: variável `TB2_GAME_DATA`, ou busca a partir do executável /
-  diretório atual subindo até 8 níveis (`game/data` ou `database/players.bcd`).
+- Localização de `game/data`, em ordem: pasta escolhida na sessão, variável `TB2_GAME_DATA`,
+  pasta lembrada em `%APPDATA%\TheBigs2Editor\game_dir.json` (`TB2_GAME_DIR_CONFIG` em
+  testes; ignorada se não existir ou não contiver mais o jogo) e, por fim, busca a partir do
+  executável / diretório atual subindo até 8 níveis (`game/data` ou `database/players.bcd`).
 - Guarda do jogo (`game.go`): antes de gravar, verifica `thebigs2.exe` via `tasklist`; se o
   jogo estiver aberto a gravação é bloqueada; se não for possível verificar, também recusa.
 - Serialização de gravações com mutex.
@@ -253,9 +266,16 @@ BinkVideoEditor estão nas seções abaixo.
 
 - React 18 + TypeScript + Vite 8 + Tailwind CSS 4 (`@tailwindcss/vite`).
 - Layout escuro com navegação lateral, estado da guarda do jogo, toasts e recarregamento.
+- **Abertura amigável**: quando os dados do jogo não são encontrados, `WelcomePage` explica a
+  situação em linguagem simples, oferece **Escolher a pasta do jogo…** (`PickDataDir`), dicas
+  para localizar o jogo (Steam, pasta `game` etc.) e avisos de que nada é alterado; cancelar,
+  escolher a pasta errada ou falhar mostram uma nota clara sem jargão. Em cada uma das 15
+  telas, `PageGuide` (`PAGE_GUIDES`) responde **Onde estou?**, **O que posso fazer aqui?** e
+  **O que acontece depois que eu clico?**.
 - **Início**: visão geral, arquivos monitorados automáticos + manuais (tamanho + SHA-256,
-  botões “Escolher arquivos…”, “Remover” e “Limpar manuais”, badge “ausente” para arquivo
-  removido do disco), seletor “Trocar pasta do jogo…” (`PickDataDir`) e status da guarda.
+  botões “Acompanhar outros arquivos…”, “Remover” e “Limpar adicionados”, badge “ausente”
+  para arquivo removido do disco), escolha/troca da pasta do jogo com persistência
+  (`PickDataDir`/`UseDataDir`) e status da guarda.
   A tabela de arquivos monitorados ordena/filtra por coluna (Arquivo, Origem, Tamanho,
   SHA-256) pelo cabeçalho em duas linhas. Abaixo dela, o painel **Origens individuais por
   conjunto de dados** (`OriginsPanel`): lista todas as origens agrupadas (Banco de dados,
